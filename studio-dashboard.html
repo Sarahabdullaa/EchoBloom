@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Dashboard | EchoBloom AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topnav">
+    <div class="container topnav-inner">
+      <a href="index.html" class="brand">
+        <div class="flower-badge">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="6.2" r="3" opacity="0.9"/>
+            <circle cx="17.5" cy="10.2" r="3" opacity="0.9"/><circle cx="15.4" cy="16.8" r="3" opacity="0.9"/>
+            <circle cx="8.6" cy="16.8" r="3" opacity="0.9"/><circle cx="6.5" cy="10.2" r="3" opacity="0.9"/>
+          </svg>
+        </div>
+        <span class="brand-name">EchoBloom AI</span>
+      </a>
+
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="studio-dashboard.html" class="active">Studio Dashboard</a></li>
+        <li><a href="submit-game.html">Submit Game</a></li>
+        <li><a href="campaigns.html">Campaigns</a></li>
+        <li><a href="ai-report.html">AI Reports</a></li>
+  
+      </ul>
+
+      <div class="nav-actions">
+        <a href="notifications.html" class="notif-bell-link" aria-label="Notifications" title="Playtest Notifications & History">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span id="navNotifBadge" class="notif-count-badge" hidden>0</span>
+        </a>
+        <button class="theme-btn">🌙 Dark Mode</button>
+        <div class="profile-chip" onclick="openProfileModal()" title="Edit Profile">
+          <img class="js-user-avatar" src="" alt="Studio Avatar">
+          <span class="js-user-name">EchoBloom Studio</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container studio-wrap">
+    <!-- PAGE HEADER -->
+    <div class="studio-top">
+      <div>
+        <h1 style="font-size:2rem;font-weight:800;">Studio Dashboard</h1>
+        <p class="text-muted" style="margin-top:4px;">
+          Manage submitted games, inspect full details, recruit game testers, and track accessibility fixes.
+        </p>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" id="retestToggleBtn" class="btn btn-outline btn-sm" onclick="toggleRetest()">Queue Retest</button>
+        <a href="submit-game.html" class="btn btn-accent btn-sm">+ Submit Game</a>
+      </div>
+    </div>
+
+    <!-- METRICS -->
+    <div class="grid-4" style="margin-bottom:16px;">
+      <div class="stat-tile">
+        <div class="stat-label">Submitted Games</div>
+        <div id="submittedStat" class="stat-num">0</div>
+      </div>
+      <div class="stat-tile accent">
+        <div class="stat-label">Active Game Testers</div>
+        <div id="activeTestersStat" class="stat-num">0</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-label">Tester Slots Needed</div>
+        <div id="slotsNeededStat" class="stat-num">0</div>
+      </div>
+      <div class="stat-tile accent">
+        <div class="stat-label">Loop Status</div>
+        <div id="buildStatusTag" class="stat-num">Live</div>
+      </div>
+    </div>
+
+    <!-- SUBMITTED GAMES -->
+    <section class="studio-band">
+      <div class="band-head">
+        <div>
+          <h2>Submitted Games</h2>
+          <p class="text-muted" style="font-size:0.88rem;margin-top:2px;">
+            Click any game to view its full information, images, tester counts, target categories, and focus areas.
+          </p>
+        </div>
+        <span id="submittedCountPill" class="pill">0 Games</span>
+      </div>
+
+      <div id="recentSubmissionsContainer"></div>
+      <div id="gameInspectorContainer"></div>
+      <div id="gameEditContainer"></div>
+    </section>
+
+    <!-- GAME TESTER REQUESTS -->
+    <section class="studio-band">
+      <div class="band-head">
+        <h2>Game Tester Requests</h2>
+        <a href="notifications.html" class="text-muted" style="font-size:0.86rem;font-weight:600;">View History</a>
+      </div>
+      <div id="requestsContainer"></div>
+    </section>
+
+    <!-- THINGS TO IMPROVE -->
+    <section class="studio-band">
+      <div class="band-head">
+        <div>
+          <h2>Things to Improve</h2>
+          <p class="text-muted" style="font-size:0.88rem;margin-top:2px;">
+            Priority fixes from game tester feedback before queueing your next retest.
+          </p>
+        </div>
+        <span id="improveProgressText" class="pill">0 / 3 Addressed</span>
+      </div>
+
+      <div id="improveList" class="clean-rows"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>EchoBloom AI</h4>
+          <p style="font-size:0.88rem;">Gaming accessibility testing, AI barrier insights, and adaptive audio.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="studio-dashboard.html">Studio Dashboard</a></li>
+            <li><a href="submit-game.html">Submit Game</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Studio</h4>
+          <ul>
+            <li><a href="campaigns.html">Campaigns</a></li>
+            <li><a href="ai-report.html">AI Reports</a></li>
+            <li>Adaptive Audio Engine</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li>support@echobloom.ai</li>
+            <li>Manama, Bahrain</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 EchoBloom AI. All rights reserved.</span>
+        <span>Currency: BHD</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    const PLAYTEST_REQUESTS_KEY = "echobloom_playtest_requests_v1";
+    const STUDIO_SUBMISSIONS_KEY = "echobloom_studio_submissions_v1";
+    const RETEST_KEY = "echobloom_studio_retest_v1";
+    const IMPROVEMENTS_KEY = "echobloom_studio_improvements_v1";
+
+    const ALL_USER_CATEGORIES = [
+      "Blind Gamers (Audio-First)",
+      "Low-Vision Gamers",
+      "Experienced Action & Spatial Testers"
+    ];
+
+    const DEFAULT_IMPROVEMENTS = [
+      {
+        id: "imp-1",
+        title: "Sharpen enemy proximity cue under 3 meters",
+        detail: "Add a distinct directional pitch rise so close threats stand out over ambient audio.",
+        priority: "High Priority",
+        pillClass: "pill pill-warn",
+        done: false
+      },
+      {
+        id: "imp-2",
+        title: "Reduce ambient overlap during zone countdowns",
+        detail: "Lower background effects slightly when voice or waypoint prompts play.",
+        priority: "Medium Priority",
+        pillClass: "pill",
+        done: false
+      },
+      {
+        id: "imp-3",
+        title: "Clarify audio cue when entering safe/tactile paths",
+        detail: "Provide a brief confirmation tone when a low-vision or blind tester aligns with the walkway.",
+        priority: "Adaptive Tuning",
+        pillClass: "pill pill-good",
+        done: false
+      }
+    ];
+
+    let viewedGameId = null;
+    let editingGameId = null;
+    let pendingEditedImages = [];
+
+    function loadRequests() {
+      try {
+        return JSON.parse(localStorage.getItem(PLAYTEST_REQUESTS_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveRequests(list) {
+      localStorage.setItem(PLAYTEST_REQUESTS_KEY, JSON.stringify(list));
+    }
+
+    function loadSubmissions() {
+      try {
+        return JSON.parse(localStorage.getItem(STUDIO_SUBMISSIONS_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveSubmissions(list) {
+      try {
+        localStorage.setItem(STUDIO_SUBMISSIONS_KEY, JSON.stringify(list));
+      } catch {
+        const stripped = list.map(item => ({
+          ...item,
+          images: Array.isArray(item.images)
+            ? item.images.map(img => (typeof img === "string" ? { name: "image" } : { name: img.name || "image" }))
+            : []
+        }));
+        localStorage.setItem(STUDIO_SUBMISSIONS_KEY, JSON.stringify(stripped));
+      }
+    }
+
+    function getCurrentTestersForGame(game, requests) {
+      const explicitCount = Number(game.currentTesters ?? game.activeTesters ?? 0);
+      const matchedApproved = requests.filter(r =>
+        r.status === "Approved" &&
+        (String(r.gameId || "") === String(game.id) ||
+          (r.gameTitle && game.title && r.gameTitle.toLowerCase() === game.title.toLowerCase()))
+      ).length;
+      return Math.max(explicitCount, matchedApproved, 0);
+    }
+
+    function getImageSrc(item) {
+      if (Array.isArray(item.images) && item.images.length) {
+        const first = item.images[0];
+        if (typeof first === "string" && first.trim()) return first;
+        if (first && typeof first.dataUrl === "string" && first.dataUrl.trim()) return first.dataUrl;
+        if (first && typeof first.src === "string" && first.src.trim()) return first.src;
+        if (first && typeof first.name === "string" && first.name.trim()) {
+          const cleanName = first.name.split("/").pop().split("\\").pop();
+          if (["gameplay1.jpg", "gameplay2.jpg", "gameplay3.jpg", "mainmenu.jpg"].includes(cleanName)) {
+            return `assets/${cleanName}`;
+          }
+        }
+      }
+      if (typeof item.image === "string" && item.image.trim()) return item.image;
+
+      const titleKey = (item.title || "").trim().toLowerCase();
+      if (titleKey.includes("echo bloom")) return "assets/gameplay1.jpg";
+      if (titleKey.includes("wildaria")) return "assets/gameplay3.jpg";
+
+      return "assets/mainmenu.jpg";
+    }
+
+    function compressEditedImage(file, maxWidth = 800, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+            resolve({
+              name: file.name,
+              dataUrl: canvas.toDataURL("image/jpeg", quality)
+            });
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleEditImagesChange(event) {
+      const files = Array.from(event.target.files || []);
+      pendingEditedImages = [];
+      const preview = document.getElementById("editImagePreviewList");
+      if (preview) preview.innerHTML = "";
+
+      for (const file of files) {
+        if (!file.type.startsWith("image/")) continue;
+        try {
+          const compressed = await compressEditedImage(file);
+          pendingEditedImages.push(compressed);
+          if (preview) {
+            const img = document.createElement("img");
+            img.src = compressed.dataUrl;
+            img.alt = compressed.name;
+            img.style.width = "96px";
+            img.style.height = "64px";
+            img.style.objectFit = "cover";
+            img.style.borderRadius = "6px";
+            preview.appendChild(img);
+          }
+        } catch (err) {
+          console.error("Failed to process edited image:", err);
+        }
+      }
+    }
+
+    function handleViewBackdropClick(event) {
+      if (event.target && event.target.id === "gameViewBackdrop") {
+        closeGameDetails();
+      }
+    }
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && viewedGameId) {
+        closeGameDetails();
+      }
+    });
+
+    function viewGameDetails(id) {
+      viewedGameId = String(id);
+      editingGameId = null;
+      pendingEditedImages = [];
+      renderDashboard();
+    }
+
+    function closeGameDetails() {
+      viewedGameId = null;
+      renderDashboard();
+    }
+
+    function startEditSubmission(id) {
+      editingGameId = String(id);
+      viewedGameId = null;
+      pendingEditedImages = [];
+      renderDashboard();
+    }
+
+    function cancelEditSubmission() {
+      editingGameId = null;
+      pendingEditedImages = [];
+      renderDashboard();
+    }
+
+    function saveEditedSubmission(event, id) {
+      event.preventDefault();
+      const title = document.getElementById(`edit-title-${id}`).value.trim();
+      const version = document.getElementById(`edit-version-${id}`).value.trim();
+      const genre = document.getElementById(`edit-genre-${id}`).value;
+      const reward = Number(document.getElementById(`edit-reward-${id}`).value || 20);
+      const slots = Number(document.getElementById(`edit-slots-${id}`).value || 10);
+      const currentTesters = Number(document.getElementById(`edit-current-testers-${id}`).value || 0);
+      const notes = document.getElementById(`edit-notes-${id}`).value.trim();
+      const userCategories = Array.from(
+        document.querySelectorAll(`input[name="edit-cat-${id}"]:checked`)
+      ).map(cb => cb.value);
+
+      if (!title) return;
+
+      const updated = loadSubmissions().map(item => {
+        if (String(item.id) !== String(id)) return item;
+        const nextImages = pendingEditedImages.length
+          ? pendingEditedImages
+          : item.images;
+
+        return {
+          ...item,
+          title,
+          version: version || "Pre-build concept",
+          genre,
+          reward,
+          slots,
+          currentTesters,
+          userCategories,
+          notes,
+          images: nextImages,
+          updatedAt: new Date().toLocaleString()
+        };
+      });
+
+      saveSubmissions(updated);
+      editingGameId = null;
+      pendingEditedImages = [];
+      viewedGameId = null;
+      renderDashboard();
+    }
+
+    function deleteSubmission(id) {
+      const updated = loadSubmissions().filter(item => String(item.id) !== String(id));
+      saveSubmissions(updated);
+      if (String(viewedGameId) === String(id)) viewedGameId = null;
+      if (String(editingGameId) === String(id)) editingGameId = null;
+      renderDashboard();
+    }
+
+    function loadImprovements() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(IMPROVEMENTS_KEY) || "null");
+        return Array.isArray(saved) && saved.length ? saved : DEFAULT_IMPROVEMENTS;
+      } catch {
+        return DEFAULT_IMPROVEMENTS;
+      }
+    }
+
+    function saveImprovements(list) {
+      localStorage.setItem(IMPROVEMENTS_KEY, JSON.stringify(list));
+    }
+
+    function isRetestQueued() {
+      return localStorage.getItem(RETEST_KEY) === "true";
+    }
+
+    function toggleRetest() {
+      localStorage.setItem(RETEST_KEY, String(!isRetestQueued()));
+      renderDashboard();
+    }
+
+    function decideRequest(id, status) {
+      const updated = loadRequests().map(r =>
+        String(r.id) === String(id) ? { ...r, status } : r
+      );
+      saveRequests(updated);
+      renderDashboard();
+    }
+
+    function toggleImprovement(id) {
+      const updated = loadImprovements().map(item =>
+        item.id === id ? { ...item, done: !item.done } : item
+      );
+      saveImprovements(updated);
+      renderImprovements();
+    }
+
+    function renderInspector(submissions, requests) {
+      const container = document.getElementById("gameInspectorContainer");
+      if (!viewedGameId) {
+        container.innerHTML = "";
+        return;
+      }
+
+      const game = submissions.find(s => String(s.id) === String(viewedGameId));
+      if (!game) {
+        container.innerHTML = "";
+        return;
+      }
+
+      const currentTesters = getCurrentTestersForGame(game, requests);
+      const neededTesters = Number(game.slots || 10);
+      const categories = Array.isArray(game.userCategories) ? game.userCategories : [];
+      const focusAreas = Array.isArray(game.focusAreas) ? game.focusAreas : [];
+      const imgs = Array.isArray(game.images)
+        ? game.images.map(img => (typeof img === "string" ? img : img.dataUrl)).filter(Boolean)
+        : [];
+
+      container.innerHTML = `
+        <div
+          id="gameViewBackdrop"
+          onclick="handleViewBackdropClick(event)"
+          style="position:fixed;inset:0;background:rgba(15,23,42,0.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:1000;"
+        >
+          <div
+            class="detail-inspector"
+            role="dialog"
+            aria-modal="true"
+            aria-label="${game.title || "Game Details"}"
+            style="width:100%;max-width:640px;max-height:88vh;overflow-y:auto;margin:0;padding:22px;"
+          >
+            <div class="inspector-head" style="gap:12px;">
+              <div>
+                <span class="pill pill-good">Game Details</span>
+                <h3 style="font-size:1.35rem;font-weight:800;margin-top:6px;">${game.title || "Untitled Game"}</h3>
+                <p class="text-muted" style="font-size:0.84rem;margin-top:2px;">
+                  ${game.version || "Pre-build concept"} • ${game.genre || "Action-Adventure"}
+                </p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" onclick="closeGameDetails()">✕</button>
+            </div>
+
+            ${game.notes ? `<p style="margin-top:12px;font-size:0.88rem;line-height:1.5;">${game.notes}</p>` : ""}
+
+            <div class="inspector-meta-grid" style="margin-top:14px;">
+              <div><span>Reward</span><strong>${game.reward || 20} BHD</strong></div>
+              <div><span>Current Testers</span><strong>${currentTesters} / ${neededTesters}</strong></div>
+              <div><span>Session Length</span><strong>${game.duration || 45} min</strong></div>
+              <div><span>Submitted</span><strong>${game.submittedAt || "Recently"}</strong></div>
+            </div>
+
+            ${categories.length ? `
+              <div style="margin-top:14px;">
+                <strong style="font-size:0.82rem;">Who This Game Is For:</strong>
+                <div class="chip-row" style="margin-top:6px;">
+                  ${categories.map(cat => `<span class="info-chip">${cat}</span>`).join("")}
+                </div>
+              </div>
+            ` : ""}
+
+            ${focusAreas.length ? `
+              <div style="margin-top:12px;">
+                <strong style="font-size:0.82rem;">Accessibility Focus Areas:</strong>
+                <div class="chip-row" style="margin-top:6px;">
+                  ${focusAreas.map(area => `<span class="info-chip">${area}</span>`).join("")}
+                </div>
+              </div>
+            ` : ""}
+
+            ${imgs.length ? `
+              <div style="margin-top:14px;">
+                <strong style="font-size:0.82rem;">Uploaded Images (${imgs.length}):</strong>
+                <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px;">
+                  ${imgs.map(src => `
+                    <img
+                      src="${src}"
+                      alt="${game.title}"
+                      onerror="this.src='assets/gameplay2.jpg'"
+                      style="width:100%;height:125px;object-fit:cover;border-radius:8px;display:block;"
+                    >
+                  `).join("")}
+                </div>
+              </div>
+            ` : ""}
+
+            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid var(--border);">
+              <button type="button" class="btn btn-outline btn-sm" onclick="closeGameDetails()">Close</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="startEditSubmission('${game.id}')">Edit Game</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderEditPanel(submissions, requests) {
+      const container = document.getElementById("gameEditContainer");
+      if (!editingGameId) {
+        container.innerHTML = "";
+        return;
+      }
+
+      const item = submissions.find(s => String(s.id) === String(editingGameId));
+      if (!item) {
+        container.innerHTML = "";
+        return;
+      }
+
+      const categories = Array.isArray(item.userCategories) ? item.userCategories : [];
+      const currentTesters = getCurrentTestersForGame(item, requests);
+
+      container.innerHTML = `
+        <form class="edit-game-panel" onsubmit="saveEditedSubmission(event, '${item.id}')">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h3 style="font-size:1.1rem;font-weight:800;">Editing: ${item.title || "Game"}</h3>
+            <button type="button" class="btn btn-outline btn-sm" onclick="cancelEditSubmission()">Cancel</button>
+          </div>
+
+          <div class="edit-grid-2">
+            <div class="edit-field">
+              <label for="edit-title-${item.id}">Game Title</label>
+              <input id="edit-title-${item.id}" type="text" value="${(item.title || "").replace(/"/g, "&quot;")}" required>
+            </div>
+            <div class="edit-field">
+              <label for="edit-version-${item.id}">Build Version</label>
+              <input id="edit-version-${item.id}" type="text" value="${(item.version || "").replace(/"/g, "&quot;")}">
+            </div>
+          </div>
+
+          <div class="edit-grid-3">
+            <div class="edit-field">
+              <label for="edit-genre-${item.id}">Genre</label>
+              <select id="edit-genre-${item.id}">
+                <option value="Action-Adventure" ${item.genre === "Action-Adventure" ? "selected" : ""}>Action-Adventure</option>
+                <option value="Horror / Spatial Audio" ${item.genre === "Horror / Spatial Audio" ? "selected" : ""}>Horror / Spatial Audio</option>
+                <option value="Puzzle / Exploration" ${item.genre === "Puzzle / Exploration" ? "selected" : ""}>Puzzle / Exploration</option>
+                <option value="Narrative / RPG" ${item.genre === "Narrative / RPG" ? "selected" : ""}>Narrative / RPG</option>
+              </select>
+            </div>
+            <div class="edit-field">
+              <label for="edit-reward-${item.id}">Reward (BHD)</label>
+              <input id="edit-reward-${item.id}" type="number" min="5" max="500" value="${item.reward || 20}">
+            </div>
+            <div class="edit-grid-2">
+              <div class="edit-field">
+                <label for="edit-current-testers-${item.id}">Current Testers</label>
+                <input id="edit-current-testers-${item.id}" type="number" min="0" max="200" value="${currentTesters}">
+              </div>
+              <div class="edit-field">
+                <label for="edit-slots-${item.id}">Needed</label>
+                <input id="edit-slots-${item.id}" type="number" min="1" max="200" value="${item.slots || 10}">
+              </div>
+            </div>
+          </div>
+
+          <div class="edit-field">
+            <label for="edit-image-${item.id}">Update Images (Optional — Multiple Allowed)</label>
+            <input id="edit-image-${item.id}" type="file" accept="image/*" multiple onchange="handleEditImagesChange(event)">
+            <div id="editImagePreviewList" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;"></div>
+          </div>
+
+          <div class="edit-field">
+            <label>Target User Categories</label>
+            <div class="edit-checks">
+              ${ALL_USER_CATEGORIES.map(cat => `
+                <label class="edit-check-label">
+                  <input type="checkbox" name="edit-cat-${item.id}" value="${cat}" ${categories.includes(cat) ? "checked" : ""}>
+                  <span>${cat}</span>
+                </label>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="edit-field">
+            <label for="edit-notes-${item.id}">Description &amp; Notes</label>
+            <textarea id="edit-notes-${item.id}">${item.notes || ""}</textarea>
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;gap:8px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="cancelEditSubmission()">Cancel</button>
+            <button type="submit" class="btn btn-accent btn-sm">Save Changes</button>
+          </div>
+        </form>
+      `;
+    }
+
+    function renderSubmissionsSection(submissions, requests) {
+      const container = document.getElementById("recentSubmissionsContainer");
+      const countPill = document.getElementById("submittedCountPill");
+      const statEl = document.getElementById("submittedStat");
+      const slotsStatEl = document.getElementById("slotsNeededStat");
+
+      const totalNeeded = submissions.reduce((sum, g) => sum + Number(g.slots || 10), 0);
+
+      countPill.textContent = `${submissions.length} ${submissions.length === 1 ? "Game" : "Games"}`;
+      if (statEl) statEl.textContent = String(submissions.length);
+      if (slotsStatEl) slotsStatEl.textContent = String(totalNeeded);
+
+      if (!submissions.length) {
+        container.innerHTML = `<div class="empty-note">No games submitted yet. Click <strong>+ Submit Game</strong> to add a game with its details and images.</div>`;
+        document.getElementById("gameInspectorContainer").innerHTML = "";
+        document.getElementById("gameEditContainer").innerHTML = "";
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="recent-sub-grid">
+          ${submissions.map(item => {
+            const imgSrc = getImageSrc(item);
+            const currentTesters = getCurrentTestersForGame(item, requests);
+            const neededTesters = Number(item.slots || 10);
+            const categories = Array.isArray(item.userCategories) ? item.userCategories : [];
+
+            return `
+              <article class="sub-game-card">
+                <img
+                  src="${imgSrc}"
+                  alt="${item.title || "Submitted game"}"
+                  class="sub-game-cover"
+                  onclick="viewGameDetails('${item.id}')"
+                  onerror="this.src='assets/gameplay2.jpg'"
+                >
+                <div class="sub-game-body">
+                  <div>
+                    <button type="button" class="sub-game-title-btn" onclick="viewGameDetails('${item.id}')">
+                      ${item.title || "Untitled Game"}
+                    </button>
+                    <div class="sub-game-meta">
+                      ${item.version || "Pre-build concept"} • ${item.genre || "Action-Adventure"} • <strong>${item.reward || 20} BHD</strong>
+                    </div>
+                  </div>
+
+                  ${item.notes ? `<p class="sub-game-excerpt">${item.notes}</p>` : ""}
+
+                  ${categories.length ? `
+                    <div class="chip-row">
+                      ${categories.map(cat => `<span class="info-chip">${cat}</span>`).join("")}
+                    </div>
+                  ` : ""}
+
+                  <div class="sub-game-footer">
+                    <span class="text-muted" style="font-size:0.8rem;">
+                      <strong>Testers:</strong> ${currentTesters} / ${neededTesters}
+                    </span>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-primary btn-sm" onclick="viewGameDetails('${item.id}')">View</button>
+                      <button type="button" class="btn btn-outline btn-sm" onclick="startEditSubmission('${item.id}')">Edit</button>
+                      <button type="button" class="btn btn-outline btn-sm" onclick="deleteSubmission('${item.id}')">Remove</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      renderInspector(submissions, requests);
+      renderEditPanel(submissions, requests);
+    }
+
+    function renderRequests(requests) {
+      const container = document.getElementById("requestsContainer");
+      const pending = requests.filter(r => r.status === "Pending");
+
+      if (!pending.length) {
+        container.innerHTML = `<div class="empty-note">No pending game tester requests right now.</div>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="clean-rows">
+          ${pending.map(req => `
+            <div class="clean-row">
+              <div>
+                <strong>${req.testerName || "Game Tester"}</strong>
+                <p>${req.accessibilityNeed || req.note || "Playtest request"}</p>
+              </div>
+              <div class="row-actions">
+                <button type="button" class="btn btn-primary btn-sm" onclick="decideRequest('${req.id}', 'Approved')">Approve</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="decideRequest('${req.id}', 'Declined')">Decline</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderImprovements() {
+      const items = loadImprovements();
+      const doneCount = items.filter(i => i.done).length;
+      document.getElementById("improveProgressText").textContent = `${doneCount} / ${items.length} Addressed`;
+
+      document.getElementById("improveList").innerHTML = items.map(item => `
+        <div class="clean-row ${item.done ? "done" : ""}">
+          <div>
+            <strong>${item.title}</strong>
+            <p>${item.detail}</p>
+          </div>
+          <div class="row-actions">
+            <span class="${item.done ? "pill pill-good" : item.pillClass}">${item.done ? "Addressed" : item.priority}</span>
+            <button type="button" class="btn btn-outline btn-sm" onclick="toggleImprovement('${item.id}')">
+              ${item.done ? "Undo" : "Mark Done"}
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderDashboard() {
+      const requests = loadRequests();
+      const submissions = loadSubmissions();
+      const pendingCount = requests.filter(r => r.status === "Pending").length;
+      const approvedRequestsCount = requests.filter(r => r.status === "Approved").length;
+      const gameTestersSum = submissions.reduce((sum, g) => sum + getCurrentTestersForGame(g, requests), 0);
+      const totalActiveTesters = Math.max(gameTestersSum, approvedRequestsCount);
+      const retestOn = isRetestQueued();
+
+      const badge = document.getElementById("navNotifBadge");
+      badge.textContent = String(pendingCount);
+      badge.hidden = pendingCount <= 0;
+
+      document.getElementById("activeTestersStat").textContent = String(totalActiveTesters);
+
+      const statusTag = document.getElementById("buildStatusTag");
+      const retestBtn = document.getElementById("retestToggleBtn");
+
+      if (retestOn) {
+        statusTag.textContent = "Retest";
+        retestBtn.textContent = "Cancel Retest";
+      } else {
+        statusTag.textContent = "Live";
+        retestBtn.textContent = "Queue Retest";
+      }
+
+      const FEEDBACK_STORAGE_KEY = "echobloom_tester_feedback_v1";
+
+    function loadTesterFeedback() {
+      try {
+        const list = JSON.parse(localStorage.getItem(FEEDBACK_STORAGE_KEY) || "[]");
+        return Array.isArray(list) ? list : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function addFeedbackToImprovements(feedbackId) {
+      const fb = loadTesterFeedback().find(f => f.id === feedbackId);
+      if (!fb) return;
+
+      const updated = [
+        {
+          id: "imp-" + Date.now(),
+          title: `[${fb.gameTitle || "Game"}] ${fb.audioQuality} audio / ${fb.navDifficulty} nav`,
+          detail: fb.notes || `Reported by ${fb.testerName || "Tester"} (${fb.visionProfile || "Tester"}).`,
+          priority: "From Tester Feedback",
+          pillClass: "pill pill-warn",
+          done: false
+        },
+        ...loadImprovements()
+      ];
+
+      saveImprovements(updated);
+      renderImprovements();
+    }
+
+    function renderStudioFeedbackInbox() {
+      const container = document.getElementById("studioFeedbackList");
+      const pill = document.getElementById("feedbackCountPill");
+      const filterSelect = document.getElementById("studioFeedbackGameFilter");
+      if (!container || !pill || !filterSelect) return;
+
+      const allFeedback = loadTesterFeedback();
+      const submissions = loadSubmissions();
+      const prevFilter = filterSelect.value || "ALL";
+
+      const gameTitles = [
+        ...new Set([
+          ...submissions.map(s => s.title).filter(Boolean),
+          ...allFeedback.map(f => f.gameTitle).filter(Boolean)
+        ])
+      ];
+
+      filterSelect.innerHTML =
+        `<option value="ALL">All Games</option>` +
+        gameTitles.map(t => `<option value="${t.replace(/"/g, "&quot;")}">${t}</option>`).join("");
+
+      if (prevFilter === "ALL" || gameTitles.includes(prevFilter)) {
+        filterSelect.value = prevFilter;
+      }
+
+      const selectedGame = filterSelect.value;
+      const filtered = selectedGame === "ALL"
+        ? allFeedback
+        : allFeedback.filter(f => (f.gameTitle || "Echo Bloom") === selectedGame);
+
+      pill.textContent = `${filtered.length} ${filtered.length === 1 ? "Report" : "Reports"}`;
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty-note">No tester feedback received yet for this filter.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => `
+        <div class="clean-row">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong>${item.gameTitle || "Echo Bloom"}</strong>
+              <span class="pill pill-good">${item.rating || ""}</span>
+              ${item.visionProfile ? `<span class="pill">${item.visionProfile}</span>` : ""}
+              ${item.audioSetup ? `<span class="pill">${item.audioSetup}</span>` : ""}
+            </div>
+            <p style="margin-top:6px;">${item.notes || "No written notes provided."}</p>
+            <p class="text-muted" style="font-size:0.78rem;margin-top:4px;">
+              <strong>${item.testerName || "Tester"}</strong> • Audio: ${item.audioQuality} • Nav: ${item.navDifficulty} • Cues: ${item.enemyDetection} • ${item.submittedAt || ""}
+            </p>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="btn btn-outline btn-sm" onclick="addFeedbackToImprovements('${item.id}')">
+              + Add to Fixes
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+      renderSubmissionsSection(submissions, requests);
+      renderRequests(requests);
+      renderImprovements();
+    }
+
+    document.addEventListener("DOMContentLoaded", renderDashboard);
+    window.addEventListener("storage", renderDashboard);
+  </script>
+</body>
+</html>

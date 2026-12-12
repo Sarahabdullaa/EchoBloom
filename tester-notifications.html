@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tester Notifications | EchoBloom AI</title>
+  <link rel="stylesheet" href="style.css">
+ 
+</head>
+<body>
+
+  <header class="topnav">
+    <div class="container topnav-inner">
+      <a href="index.html" class="brand">
+        <div class="flower-badge">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="6.2" r="3" opacity="0.9"/>
+            <circle cx="17.5" cy="10.2" r="3" opacity="0.9"/><circle cx="15.4" cy="16.8" r="3" opacity="0.9"/>
+            <circle cx="8.6" cy="16.8" r="3" opacity="0.9"/><circle cx="6.5" cy="10.2" r="3" opacity="0.9"/>
+          </svg>
+        </div>
+        <span class="brand-name">EchoBloom AI</span>
+      </a>
+
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="tester-dashboard.html">Testable Games</a></li>
+        <li><a href="earnings.html">Earnings</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="tester-notifications.html" class="notif-bell-link" aria-label="Tester Notifications" title="Playtest Updates & Build Downloads">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span id="testerNotifBadge" class="notif-count-badge" hidden>0</span>
+        </a>
+        <button class="theme-btn">🌙 Dark Mode</button>
+        <div class="profile-chip" onclick="openProfileModal()" title="Edit Profile">
+          <img class="js-user-avatar" src="" alt="Tester Avatar">
+          <span class="js-user-name">Tester User</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container section-block" style="padding-top:36px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:24px;">
+      <div>
+        <h1 style="font-size:2rem;font-weight:800;">Playtest Updates & Builds</h1>
+        <p class="text-muted">See when studios approve or reject your playtest requests and download approved game builds.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="markAllRead()">Mark All Read</button>
+        <a href="tester-dashboard.html" class="btn btn-primary">Back to Testable Games</a>
+      </div>
+    </div>
+
+    <div class="surface-card">
+      <h2 style="font-size:1.25rem;font-weight:800;margin-bottom:14px;">Your Request Status & Build Downloads</h2>
+      <div id="testerRequestsList"></div>
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script>
+   const PLAYTEST_REQUESTS_KEY = "echobloom_playtest_requests_v1";
+    const TESTER_UNREAD_KEY = "echobloom_tester_unread_v1";
+    const TESTER_LAST_READ_KEY = "echobloom_tester_last_read_v1";
+
+    const BUILD_INFO = {
+      1: { version: "v0.4.2-accessibility-beta", size: "420 MB (ZIP)" }
+    };
+
+    function getCurrentTesterName() {
+      const el = document.querySelector(".js-user-name");
+      const name = el && el.textContent ? el.textContent.trim() : "";
+      return name || "Tester User";
+    }
+
+    function loadRequests() {
+      try {
+        return JSON.parse(localStorage.getItem(PLAYTEST_REQUESTS_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function loadUnread() {
+      try {
+        return JSON.parse(localStorage.getItem(TESTER_UNREAD_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveUnread(list) {
+      localStorage.setItem(TESTER_UNREAD_KEY, JSON.stringify(list));
+    }
+
+    function getLastReadMap() {
+      try {
+        return JSON.parse(localStorage.getItem(TESTER_LAST_READ_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function setLastReadNow(testerName) {
+      const map = getLastReadMap();
+      map[testerName] = Date.now();
+      localStorage.setItem(TESTER_LAST_READ_KEY, JSON.stringify(map));
+    }
+
+    function markAllRead() {
+      const testerName = getCurrentTesterName();
+      setLastReadNow(testerName);
+
+      // Clear all unread entries (and any matching current tester name)
+      const remaining = loadUnread().filter(u => u.testerName && u.testerName !== testerName);
+      saveUnread(remaining);
+
+      renderTesterNotifications();
+    }
+
+    function downloadBuild(gameTitle, gameId) {
+      const info = BUILD_INFO[gameId] || { version: "v0.4.2-beta", size: "420 MB (ZIP)" };
+      const content = [
+        `EchoBloom AI Playtest Build`,
+        `Game: ${gameTitle}`,
+        `Build Version: ${info.version}`,
+        `Tester: ${getCurrentTesterName()}`
+      ].join("\n");
+
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${gameTitle.toLowerCase().replace(/\s+/g, "-")}-${info.version}-readme.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function renderTesterNotifications() {
+      const testerName = getCurrentTesterName();
+      const allRequests = loadRequests();
+      const mine = allRequests.filter(r => !r.testerName || r.testerName === testerName);
+      const unread = loadUnread().filter(u => !u.testerName || u.testerName === testerName);
+      const lastReadTs = getLastReadMap()[testerName] || 0;
+
+      const recentConfirmed = mine.filter(r =>
+        (r.status === "Approved" || r.status === "Rejected") &&
+        (r.decidedTs ? r.decidedTs > lastReadTs : false)
+      );
+
+      const badgeCount = Math.max(unread.length, recentConfirmed.length);
+      const badge = document.getElementById("testerNotifBadge");
+      badge.textContent = String(badgeCount);
+      badge.hidden = badgeCount <= 0;
+
+      const container = document.getElementById("testerRequestsList");
+      if (!mine.length) {
+        container.innerHTML = `<p class="text-muted" style="font-size:0.9rem;">You haven't requested any playtests yet. Go to <strong>Testable Games</strong> and click <strong>Join Playtest</strong>.</p>`;
+        return;
+      }
+
+      container.innerHTML = mine.map(req => {
+        const build = BUILD_INFO[req.gameId] || { version: "v0.4.2-beta", size: "420 MB (ZIP)" };
+        const isUnread = unread.some(u => u.requestId === req.id);
+        const pillClass = req.status === "Approved"
+          ? "pill pill-good"
+          : req.status === "Rejected"
+            ? "pill pill-warn"
+            : "pill";
+
+        const actionBtn = req.status === "Approved"
+          ? `<button type="button" class="btn btn-accent btn-sm" onclick="downloadBuild('${req.gameTitle}', ${req.gameId})">⬇ Download Build (${build.version})</button>`
+          : `<a href="tester-dashboard.html" class="btn btn-outline btn-sm">View Game</a>`;
+
+        return `
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:14px;border:1px solid var(--border);border-radius:10px;background:var(--surface-subtle);margin-bottom:10px;">
+            <div>
+              <strong>${req.gameTitle}</strong> (${req.studio})
+              <span class="${pillClass}" style="margin-left:8px;">${req.status}</span>
+              ${isUnread ? `<span class="pill" style="margin-left:6px;">New Update</span>` : ""}
+              <div class="text-muted" style="font-size:0.82rem;margin-top:4px;">
+                Requested: ${req.requestedAt}${req.decidedAt ? ` • Updated: ${req.decidedAt}` : ""} • Build: ${build.version} (${build.size})
+              </div>
+            </div>
+            <div>${actionBtn}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderTesterNotifications();
+      const nameEl = document.querySelector(".js-user-name");
+      if (nameEl) {
+        new MutationObserver(renderTesterNotifications).observe(nameEl, { childList: true, characterData: true, subtree: true });
+      }
+    });
+    window.addEventListener("storage", renderTesterNotifications);
+  </script>
+  </script>
+</body>
+</html>

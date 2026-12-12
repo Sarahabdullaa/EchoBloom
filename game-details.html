@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Details | EchoBloom AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topnav">
+    <div class="container topnav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="6.2" r="3" opacity="0.9"/>
+            <circle cx="17.5" cy="10.2" r="3" opacity="0.9"/><circle cx="15.4" cy="16.8" r="3" opacity="0.9"/>
+            <circle cx="8.6" cy="16.8" r="3" opacity="0.9"/><circle cx="6.5" cy="10.2" r="3" opacity="0.9"/>
+          </svg>
+        </div>
+        <span>EchoBloom AI</span>
+      </a>
+      <ul class="topnav-links">
+        <li><a href="tester-dashboard.html" class="active">Available Games</a></li>
+        <li><a href="earnings.html">Earnings (BHD)</a></li>
+        <li><a href="feedback.html">My Feedback</a></li>
+      </ul>
+      <div class="topnav-right">
+        <button class="theme-toggle">🌙 Theme</button>
+        <div class="profile-chip" onclick="openProfileModal()" title="Edit Profile">
+          <img class="js-user-avatar" src="" alt="User Avatar">
+          <span class="js-user-name">Sarah</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-shell">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Echo Quest</h1>
+        <p style="color:var(--ink-muted);font-size:0.92rem;">Adventure • Reward: <strong style="color:var(--orange);">20 BHD</strong></p>
+      </div>
+      <a href="tester-dashboard.html" class="btn btn-indigo btn-sm">← Back to Games</a>
+    </div>
+
+    <div class="game-banner" style="height:220px;border-radius:var(--radius);background:linear-gradient(135deg,#171d5e,#ff6b1a);margin-bottom:24px;font-size:3.5rem;">
+      <span>🧭</span>
+      <span class="game-reward">Reward: 20 BHD</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1.4fr 0.8fr;gap:22px;">
+      <div class="game-card" style="cursor:default;padding:24px;">
+        <h3>Game Description</h3>
+        <p class="game-desc" style="margin-top:8px;">
+          Echo Quest is an action-adventure game built to test spatial audio navigation and adaptive guidance cues for blind and low-vision players.
+        </p>
+
+        <h3 style="margin-top:20px;">Testing Objectives</h3>
+        <ul style="margin:10px 0 0 18px;font-size:0.9rem;display:grid;gap:6px;">
+          <li>Evaluate navigation accuracy using spatial audio</li>
+          <li>Test audio guidance clarity and pacing</li>
+          <li>Report confusing rooms or sound overlaps</li>
+          <li>Assess enemy detection audio cues</li>
+        </ul>
+
+        <h3 style="margin-top:20px;">Requirements</h3>
+        <ul style="margin:10px 0 0 18px;font-size:0.9rem;display:grid;gap:6px;">
+          <li>Headphones recommended</li>
+          <li>Estimated session: 45 minutes</li>
+          <li>Short accessibility feedback required upon completion</li>
+        </ul>
+
+        <button class="btn btn-orange" style="margin-top:24px;width:fit-content;" onclick="acceptTest()">Accept Test (20 BHD)</button>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:18px;">
+        <div class="dark-box">
+          <h3>Studio Information</h3>
+          <p style="margin-top:8px;"><strong>Studio:</strong> Future Vision Studios</p>
+          <p><strong>Location:</strong> Bahrain</p>
+          <p><strong>Focus:</strong> Blind & Low-Vision Support</p>
+          <p><strong>Tests Completed:</strong> 41</p>
+        </div>
+
+        <div class="dark-box">
+          <h3>AI Accessibility Prediction</h3>
+          <p style="margin-top:8px;">Predicted Accessibility Score</p>
+          <div class="stat-value" style="color:#ff9d66;">88%</div>
+          <p style="margin-top:6px;">Based on prior playtester feedback and audio cue analysis.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script>
+    function acceptTest() {
+      alert("Test Accepted Successfully!");
+      window.location.href = "feedback.html";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | EchoBloom AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topnav">
+    <div class="container topnav-inner">
+      <a href="index.html" class="brand">
+        <div class="flower-badge">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="6.2" r="3" opacity="0.9"/>
+            <circle cx="17.5" cy="10.2" r="3" opacity="0.9"/><circle cx="15.4" cy="16.8" r="3" opacity="0.9"/>
+            <circle cx="8.6" cy="16.8" r="3" opacity="0.9"/><circle cx="6.5" cy="10.2" r="3" opacity="0.9"/>
+          </svg>
+        </div>
+        <span class="brand-name">EchoBloom AI</span>
+      </a>
+
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="admin-dashboard.html" class="active">Admin Dashboard</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-btn">🌙 Dark Mode</button>
+        <div class="profile-chip" onclick="openProfileModal()" title="Edit Profile">
+          <img class="js-user-avatar" src="" alt="Admin Avatar">
+          <span class="js-user-name">Admin User</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container section-block" style="padding-top:36px;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;margin-bottom:24px;">
+      <div>
+        <span class="pill">Operations &amp; Governance</span>
+        <h1 style="font-size:2rem;font-weight:800;margin-top:8px;">Platform Administration</h1>
+        <p class="text-muted" style="margin-top:6px;font-size:0.94rem;">
+          Approve studio and tester accounts, resolve platform issues reported by users, and keep the portal running smoothly.
+        </p>
+      </div>
+    </div>
+
+    <!-- SUMMARY METRICS -->
+    <div class="grid-4" style="margin-bottom:26px;">
+      <div class="stat-tile">
+        <div class="stat-label">Registered Studios</div>
+        <div id="studiosCountStat" class="stat-num">28</div>
+      </div>
+      <div class="stat-tile accent">
+        <div class="stat-label">Verified Testers</div>
+        <div id="testersCountStat" class="stat-num">164</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-label">Pending Approvals</div>
+        <div id="pendingApprovalsStat" class="stat-num">0</div>
+      </div>
+      <div class="stat-tile accent">
+        <div class="stat-label">Open Platform Fixes</div>
+        <div id="openReportsStat" class="stat-num">0</div>
+      </div>
+    </div>
+
+    <!-- USER ACCOUNT APPROVALS -->
+    <section class="studio-band">
+      <div class="band-head">
+        <div>
+          <h2>User Account Approvals</h2>
+          <p class="text-muted" style="font-size:0.88rem;margin-top:2px;">
+            Review and approve new studio and tester accounts joining the platform.
+          </p>
+        </div>
+        <span id="approvalCountPill" class="pill pill-warn">0 Pending</span>
+      </div>
+
+      <div id="userApprovalsList" style="display:grid;gap:12px;"></div>
+    </section>
+
+    <!-- USER REPORTS & THINGS TO FIX (PLATFORM) -->
+    <section class="studio-band">
+      <div class="band-head">
+        <div>
+          <h2>User Reports &amp; Things to Fix</h2>
+          <p class="text-muted" style="font-size:0.88rem;margin-top:2px;">
+            Platform bugs, UI/accessibility glitches, and workflow issues reported by studios and testers.
+          </p>
+        </div>
+        <span id="reportsCountPill" class="pill">0 Open</span>
+      </div>
+
+      <div id="userReportsList" style="display:grid;gap:12px;"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>EchoBloom AI</h4>
+          <p style="font-size:0.88rem;">Accessible playtesting platform administration and user support.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Platform Admin</h4>
+          <ul>
+            <li>Studio &amp; Tester Verification</li>
+            <li>Portal Bug &amp; UI Triage</li>
+            <li>Navigation &amp; Account Support</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li>support@echobloom.ai</li>
+            <li>Manama, Bahrain</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 EchoBloom AI. All rights reserved.</span>
+        <span>EchoBloom AI Admin</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    const ADMIN_USERS_KEY = "echobloom_admin_user_approvals_v1";
+    const ADMIN_REPORTS_KEY = "echobloom_admin_platform_reports_v1";
+
+    const DEFAULT_USER_APPROVALS = [
+      {
+        id: "USR-1",
+        name: "Future Vision Studios",
+        email: "team@futurevision.games",
+        role: "Studio",
+        detail: "New studio account requesting access to submit builds and run playtest campaigns.",
+        status: "Pending"
+      },
+      {
+        id: "USR-2",
+        name: "Noor Al-Khalifa",
+        email: "noor.tester@example.com",
+        role: "Tester",
+        detail: "New tester account requesting access to browse playtests and submit session feedback.",
+        status: "Pending"
+      },
+      {
+        id: "USR-3",
+        name: "Tariq Mansoor",
+        email: "tariq.audio@example.com",
+        role: "Tester",
+        detail: "Verified tester account with full portal access.",
+        status: "Approved"
+      }
+    ];
+
+    const DEFAULT_PLATFORM_REPORTS = [
+      {
+        id: "PLAT-1",
+        fromUser: "Noor Al-Khalifa",
+        role: "Tester",
+        area: "Navigation & Theme",
+        title: "Top navigation role state resets when switching between pages",
+        detail: "Tester reported seeing unexpected menu links after navigating back to Home.",
+        fixed: false
+      },
+      {
+        id: "PLAT-2",
+        fromUser: "Future Vision Studios",
+        role: "Studio",
+        area: "Dashboard & Modals",
+        title: "Detail modal backdrop should close cleanly on Escape",
+        detail: "Studio requested keyboard Escape support on inspection dialogs across the dashboard.",
+        fixed: false
+      },
+      {
+        id: "PLAT-3",
+        fromUser: "Sarah",
+        role: "Tester",
+        area: "Feedback Form",
+        title: "Keep build selection synced after submitting a feedback entry",
+        detail: "Tester noted form reset should preserve a clear confirmation state without extra fields.",
+        fixed: true
+      }
+    ];
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function loadUsers() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(ADMIN_USERS_KEY) || "null");
+        return Array.isArray(saved) && saved.length ? saved : DEFAULT_USER_APPROVALS;
+      } catch {
+        return DEFAULT_USER_APPROVALS;
+      }
+    }
+
+    function saveUsers(list) {
+      localStorage.setItem(ADMIN_USERS_KEY, JSON.stringify(list));
+    }
+
+    function loadReports() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(ADMIN_REPORTS_KEY) || "null");
+        return Array.isArray(saved) && saved.length ? saved : DEFAULT_PLATFORM_REPORTS;
+      } catch {
+        return DEFAULT_PLATFORM_REPORTS;
+      }
+    }
+
+    function saveReports(list) {
+      localStorage.setItem(ADMIN_REPORTS_KEY, JSON.stringify(list));
+    }
+
+    function decideUserAccount(id, decision) {
+      const updated = loadUsers().map(u =>
+        String(u.id) === String(id) ? { ...u, status: decision } : u
+      );
+      saveUsers(updated);
+      renderAdminDashboard();
+    }
+
+    function toggleReportFixed(id) {
+      const updated = loadReports().map(r =>
+        String(r.id) === String(id) ? { ...r, fixed: !r.fixed } : r
+      );
+      saveReports(updated);
+      renderAdminDashboard();
+    }
+
+    function renderApprovals(users) {
+      const container = document.getElementById("userApprovalsList");
+      const pill = document.getElementById("approvalCountPill");
+      const pending = users.filter(u => u.status === "Pending");
+
+      pill.textContent = `${pending.length} Pending`;
+      pill.className = pending.length ? "pill pill-warn" : "pill pill-good";
+
+      container.innerHTML = users.map(u => {
+        const safeId = escapeHtml(JSON.stringify(String(u.id)));
+        const isPending = u.status === "Pending";
+        const accentColor = isPending
+          ? "#ff7433"
+          : u.status === "Approved"
+            ? "#16a34a"
+            : "#dc2626";
+
+        const statusBadge = isPending
+          ? `<span class="pill pill-warn">Pending Review</span>`
+          : `<span class="pill ${u.status === "Approved" ? "pill-good" : "pill-warn"}">${escapeHtml(u.status)}</span>`;
+
+        const actions = isPending
+          ? `
+            <button type="button" class="btn btn-primary btn-sm" onclick='decideUserAccount(${safeId}, "Approved")'>Approve</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick='decideUserAccount(${safeId}, "Rejected")'>Reject</button>
+          `
+          : statusBadge;
+
+        return `
+          <div style="background:var(--surface);border:1px solid var(--border);border-left:4px solid ${accentColor};border-radius:12px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;box-shadow:0 2px 8px rgba(15,23,42,0.05);">
+            <div style="min-width:240px;flex:1;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong style="font-size:1rem;">${escapeHtml(u.name)}</strong>
+                <span class="pill">${escapeHtml(u.role)}</span>
+              </div>
+              <p style="margin:5px 0 0;font-size:0.88rem;line-height:1.45;">${escapeHtml(u.detail)}</p>
+              ${u.email ? `<p class="text-muted" style="margin:4px 0 0;font-size:0.78rem;">${escapeHtml(u.email)}</p>` : ""}
+            </div>
+            <div class="row-actions" style="flex-shrink:0;">${actions}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderReports(reports) {
+      const container = document.getElementById("userReportsList");
+      const pill = document.getElementById("reportsCountPill");
+      const openCount = reports.filter(r => !r.fixed).length;
+
+      pill.textContent = `${openCount} Open`;
+      pill.className = openCount ? "pill pill-warn" : "pill pill-good";
+
+      if (!reports.length) {
+        container.innerHTML = `<div class="empty-note">No platform reports or fix items right now.</div>`;
+        return;
+      }
+
+      container.innerHTML = reports.map(r => {
+        const safeId = escapeHtml(JSON.stringify(String(r.id)));
+        const borderColor = r.fixed ? "#16a34a" : "#ff7433";
+
+        return `
+          <div style="background:var(--surface);border:1px solid var(--border);border-left:4px solid ${borderColor};border-radius:12px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;box-shadow:0 2px 8px rgba(15,23,42,0.05);${r.fixed ? "opacity:0.78;" : ""}">
+            <div style="min-width:240px;flex:1;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong style="font-size:1rem;${r.fixed ? "text-decoration:line-through;" : ""}">${escapeHtml(r.title)}</strong>
+                <span class="pill">${escapeHtml(r.role || "User")}</span>
+                ${r.area ? `<span class="pill">${escapeHtml(r.area)}</span>` : ""}
+              </div>
+              <p style="margin:6px 0 0;font-size:0.88rem;line-height:1.45;">${escapeHtml(r.detail)}</p>
+              <p class="text-muted" style="margin:5px 0 0;font-size:0.78rem;">
+                Reported by <strong>${escapeHtml(r.fromUser || "User")}</strong>
+              </p>
+            </div>
+            <div class="row-actions" style="flex-shrink:0;">
+              <span class="${r.fixed ? "pill pill-good" : "pill pill-warn"}">${r.fixed ? "Fixed" : "Needs Fix"}</span>
+              <button type="button" class="btn btn-outline btn-sm" onclick='toggleReportFixed(${safeId})'>
+                ${r.fixed ? "Reopen" : "Mark Fixed"}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAdminDashboard() {
+      const users = loadUsers();
+      const reports = loadReports();
+
+      const pendingApprovals = users.filter(u => u.status === "Pending").length;
+      const openReports = reports.filter(r => !r.fixed).length;
+      const approvedStudiosExtra = users.filter(u => u.role === "Studio" && u.status === "Approved").length;
+      const approvedTestersExtra = users.filter(u => u.role === "Tester" && u.status === "Approved").length;
+
+      document.getElementById("studiosCountStat").textContent = String(27 + approvedStudiosExtra);
+      document.getElementById("testersCountStat").textContent = String(163 + approvedTestersExtra);
+      document.getElementById("pendingApprovalsStat").textContent = String(pendingApprovals);
+      document.getElementById("openReportsStat").textContent = String(openReports);
+
+      renderApprovals(users);
+      renderReports(reports);
+    }
+
+    document.addEventListener("DOMContentLoaded", renderAdminDashboard);
+    window.addEventListener("storage", renderAdminDashboard);
+  </script>
+</body>
+</html>

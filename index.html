@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EchoBloom AI — Gaming Accessibility Platform</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23ff7433'/%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='12' cy='12' r='2.3'/%3E%3Ccircle cx='12' cy='6.5' r='2.7' opacity='0.92'/%3E%3Ccircle cx='17.2' cy='10.3' r='2.7' opacity='0.92'/%3E%3Ccircle cx='15.2' cy='16.5' r='2.7' opacity='0.92'/%3E%3Ccircle cx='8.8' cy='16.5' r='2.7' opacity='0.92'/%3E%3Ccircle cx='6.8' cy='10.3' r='2.7' opacity='0.92'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topnav">
+    <div class="container topnav-inner">
+      <a href="index.html" class="brand">
+        <div class="flower-badge">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="6.2" r="3" opacity="0.9"/>
+            <circle cx="17.5" cy="10.2" r="3" opacity="0.9"/><circle cx="15.4" cy="16.8" r="3" opacity="0.9"/>
+            <circle cx="8.6" cy="16.8" r="3" opacity="0.9"/><circle cx="6.5" cy="10.2" r="3" opacity="0.9"/>
+          </svg>
+        </div>
+        <span class="brand-name">EchoBloom AI</span>
+      </a>
+
+      <!-- Guest Navigation (Home always first; no Tester/Studio dashboards) -->
+      <ul id="guestNavLinks" class="nav-list">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="#games-available">Games to Test</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#recent-feedback">Recent Feedback</a></li>
+        <li><a href="#footer-nav">Contact</a></li>
+      </ul>
+
+
+      <!-- Tester Navigation (Home always first) -->
+      <ul id="testerNavLinks" class="nav-list" style="display:none;">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="tester-dashboard.html">Testable Games</a></li>
+        <li><a href="earnings.html">Earnings</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+      </ul>
+
+       <!-- Admin Navigation (Home always first) -->
+<ul id="adminNavLinks" class="nav-list" style="display:none;">
+  <li><a href="index.html" class="active">Home</a></li>
+  <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+</ul>
+
+      <!-- Studio Navigation (Home always first) -->
+      <ul id="memberNavLinks" class="nav-list" style="display:none;">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="studio-dashboard.html">Studio Dashboard</a></li>
+        <li><a href="submit-game.html">Submit Game</a></li>
+        <li><a href="campaigns.html">Campaigns</a></li>
+        <li><a href="ai-report.html">AI Reports</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button type="button" class="theme-btn">🌙 Dark Mode</button>
+        <div id="headerAuthSlot" style="display:flex;gap:8px;align-items:center;">
+          <a href="login.html" class="btn btn-ghost-light btn-sm">Login</a>
+          <a href="register.html" class="btn btn-accent btn-sm">Join EchoBloom AI</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- PROFESSIONAL SPLIT HERO WITH IMAGE -->
+    <section class="pro-hero">
+      <div class="container pro-hero-inner">
+        <div>
+          <div class="pro-eyebrow">Gaming Accessibility Intelligence</div>
+          <h1 class="pro-hero-title">
+            Playtesting &amp; Adaptive Audio Built for <span>Blind &amp; Low-Vision</span> Gamers
+          </h1>
+          <p class="pro-hero-sub">
+            We don’t just make games speak. EchoBloom AI pairs game studios with blind and low-vision players, identifies recurring gameplay barriers with AI, and adapts real-time audio guidance across verified retest cycles.
+          </p>
+          <div class="pro-hero-actions">
+            <a href="register.html" class="btn pro-btn-join">Join EchoBloom AI</a>
+          </div>
+        </div>
+
+        <div class="pro-hero-media">
+          <img
+            id="heroSpatialAudioImg"
+            src="assets\haro-image.jpeg"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPACT METRICS BAR -->
+    <section class="pro-metrics-strip">
+      <div class="container">
+        <div class="grid-4">
+          <div class="stat-tile">
+            <div class="stat-label">Active Game Testers</div>
+            <div class="stat-num">160+</div>
+          </div>
+          <div class="stat-tile accent">
+            <div class="stat-label">Partner Studios</div>
+            <div class="stat-num">28</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Playtest Sessions</div>
+            <div class="stat-num">420+</div>
+          </div>
+          <div class="stat-tile accent">
+            <div class="stat-label">Barrier Detection</div>
+            <div class="stat-num">94%</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAMES AVAILABLE TO TEST -->
+    <section id="games-available" class="section-block">
+      <div class="container">
+        <div class="pro-section-head">
+          <div>
+            <span class="pro-kicker">Playtest Catalog</span>
+            <h2>Games Available to Test</h2>
+            <p>Select any title to inspect test scope, session length, and gameplay scenes.</p>
+          </div>
+        </div>
+
+        <div id="guestGamesGrid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- HOW THE LOOP WORKS -->
+    <section id="how-it-works" class="section-block section-alt">
+      <div class="container">
+        <div class="pro-section-head">
+          <div>
+            <span class="pro-kicker">Methodology</span>
+            <h2>How EchoBloom AI Refines Accessibility</h2>
+            <p>Every playtest session feeds a structured cycle of detection, adaptation, and verification.</p>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="pro-card">
+            <span class="pill">01 • Connect &amp; Test</span>
+            <h3 style="margin-top:12px;">Real Player Sessions</h3>
+            <p class="text-muted" style="margin-top:6px;font-size:0.88rem;">Blind and low-vision gamers play builds and report real friction points in context.</p>
+          </div>
+          <div class="pro-card">
+            <span class="pill pill-warn">02 • Detect</span>
+            <h3 style="margin-top:12px;">Pattern Recognition</h3>
+            <p class="text-muted" style="margin-top:6px;font-size:0.88rem;">AI analyzes gameplay data and feedback to surface recurring navigation and cue barriers.</p>
+          </div>
+          <div class="pro-card">
+            <span class="pill pill-good">03 • Adapt</span>
+            <h3 style="margin-top:12px;">Spatial Audio Guidance</h3>
+            <p class="text-muted" style="margin-top:6px;font-size:0.88rem;">Recommends and tailors directional audio cues to each player’s behavior and needs.</p>
+          </div>
+          <div class="pro-card">
+            <span class="pill">04 • Retest</span>
+            <h3 style="margin-top:12px;">Verified Improvement</h3>
+            <p class="text-muted" style="margin-top:6px;font-size:0.88rem;">Updated builds go through retesting to confirm that accessibility fixes work in practice.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOR STUDIOS VS FOR PLAYERS -->
+    <section id="who-its-for" class="section-block">
+      <div class="container">
+        <div class="pro-section-head">
+          <div>
+            <span class="pro-kicker">Dual-Sided Network</span>
+            <h2>Built for Studios and Accessible Players</h2>
+            <p>Supporting studios that want inclusive games and players who want independent play.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="pro-card">
+            <span class="pill">Game Studios &amp; Publishers</span>
+            <h3 style="margin-top:12px;">Pinpoint Barriers Before &amp; After Updates</h3>
+            <ul class="pro-checklist">
+              <li>Submit builds and define specific accessibility focus areas</li>
+              <li>Recruit blind and low-vision game testers matched to your game</li>
+              <li>Review AI-identified barrier patterns and spatial audio recommendations</li>
+              <li>Run retests to validate whether changes resolved player friction</li>
+            </ul>
+            <a href="register.html" class="btn pro-btn-join btn-sm">Join EchoBloom AI</a>
+          </div>
+
+          <div class="pro-card">
+            <span class="pill pill-good">Blind &amp; Low-Vision Gamers</span>
+            <h3 style="margin-top:12px;">Shape Games &amp; Get Compensated</h3>
+            <ul class="pro-checklist">
+              <li>Build a profile around your gaming experience and accessibility needs</li>
+              <li>Participate in paid game testing campaigns with transparent rewards</li>
+              <li>Share structured feedback on audio cues, menus, and navigation</li>
+              <li>Benefit from adaptive audio guidance tailored to how you play</li>
+            </ul>
+            <a href="register.html" class="btn btn-outline btn-sm">Join EchoBloom AI</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLEXIBLE OPTIONS FOR GAME TEAMS (COLORED CARDS) -->
+    <section id="studio-plans" class="section-block section-alt">
+      <div class="container">
+        <div class="pro-section-head">
+          <div>
+            <span class="pro-kicker">Studio Engagement</span>
+            <h2>Flexible Options for Game Teams</h2>
+            <p>Structured around campaign testing, ongoing subscriptions, analytics, and engine licensing.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="pro-card pro-tier-card tier-blue">
+            <span class="pill">Campaign Based</span>
+            <h3 style="margin-top:12px;">Single Accessibility Campaign</h3>
+            <p class="text-muted" style="margin-top:8px;font-size:0.88rem;">
+              Focused testing on a specific game build and priority areas such as enemy audio cues.
+            </p>
+            <ul class="pro-checklist">
+              <li>Targeted blind &amp; low-vision game tester recruitment</li>
+              <li>Structured player feedback &amp; friction log</li>
+              <li>Initial barrier summary &amp; retest check</li>
+            </ul>
+          </div>
+
+          <div class="pro-card pro-tier-card tier-amber">
+            <span class="pill pill-warn">Studio Subscription</span>
+            <h3 style="margin-top:12px;">Monthly or Annual Studio Plan</h3>
+            <p class="text-muted" style="margin-top:8px;font-size:0.88rem;">
+              Ongoing testing cycles and premium AI analytics across development milestones.
+            </p>
+            <ul class="pro-checklist">
+              <li>Recurring game testing &amp; retest campaigns</li>
+              <li>Premium AI barrier pattern &amp; trend reporting</li>
+              <li>Faster matching across accessibility profiles</li>
+            </ul>
+          </div>
+
+          <div class="pro-card pro-tier-card tier-teal">
+            <span class="pill pill-good">Engine Licensing</span>
+            <h3 style="margin-top:12px;">Adaptive Engine Integration</h3>
+            <p class="text-muted" style="margin-top:8px;font-size:0.88rem;">
+              License the adaptive engine to personalize real-time audio guidance inside your game.
+            </p>
+            <ul class="pro-checklist">
+              <li>Real-time adaptive spatial audio guidance</li>
+              <li>Personalization based on player behavior &amp; needs</li>
+              <li>Continuous feedback-to-adaptation workflow</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECENT GAME TESTER FEEDBACK (WITH SLIDESHOW) -->
+    <section id="recent-feedback" class="section-block">
+      <div class="container">
+        <div class="pro-section-head">
+          <div>
+            <span class="pro-kicker">Verified Sessions</span>
+            <h2>Recent Game Tester Feedback</h2>
+            <p>Observations from blind and low-vision game testers after completing test builds.</p>
+          </div>
+          <div class="feedback-nav-controls" aria-label="Feedback slideshow controls">
+            <span id="feedbackPageLabel" class="text-muted" style="font-size:0.84rem;font-weight:600;">Page 1 / 2</span>
+            <button type="button" class="feedback-arrow-btn" onclick="changeFeedbackSlide(-1)" aria-label="Previous feedback set">‹</button>
+            <button type="button" class="feedback-arrow-btn" onclick="changeFeedbackSlide(1)" aria-label="Next feedback set">›</button>
+          </div>
+        </div>
+
+        <div id="feedbackSlidesGrid" class="grid-3"></div>
+        <div id="feedbackSlideDots" class="feedback-dots"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Guest Card Click Modal with Slideshow & Join CTA -->
+  <div id="guestGameModal" class="modal-overlay" onclick="if(event.target===this)closeGuestGameModal()">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <h3 id="guestModalTitle">Game Title</h3>
+        <button type="button" class="close-x" onclick="closeGuestGameModal()" aria-label="Close modal">✕</button>
+      </div>
+
+      <!-- Slideshow -->
+      <div class="slideshow-box">
+        <img id="guestSlideImage" src="" alt="Game screenshot" class="slideshow-img">
+        <button type="button" class="slide-arrow slide-prev" onclick="changeGuestSlide(-1)" aria-label="Previous image">‹</button>
+        <button type="button" class="slide-arrow slide-next" onclick="changeGuestSlide(1)" aria-label="Next image">›</button>
+      </div>
+      <div id="guestSlideDots" class="slide-dots"></div>
+      <p id="guestSlideCaption" class="text-muted" style="font-size:0.82rem;text-align:center;margin-bottom:12px;"></p>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span id="guestModalMeta" class="pill"></span>
+        <strong id="guestModalReward" style="color:var(--idx-amber);font-size:0.98rem;"></strong>
+      </div>
+      <p id="guestModalDesc" class="text-muted" style="font-size:0.92rem;margin-bottom:16px;"></p>
+      <p style="font-size:0.88rem;margin-bottom:16px;">
+        Join EchoBloom AI or log in to apply for this game testing session and submit accessibility feedback.
+      </p>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <a href="register.html" class="btn pro-btn-join">Join EchoBloom AI</a>
+      </div>
+    </div>
+  </div>
+
+  <footer id="footer-nav" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>EchoBloom AI</h4>
+          <p style="font-size:0.88rem;">
+            AI-powered gaming accessibility connecting studios with blind and low-vision gamers for measurable, inclusive play.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="studio-dashboard.html">Studio Dashboard</a></li>
+            <li><a href="submit-game.html">Submit Game</a></li>
+            <li><a href="campaigns.html">Campaigns</a></li>
+            <li><a href="ai-report.html">AI Reports</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Platform Model</h4>
+          <ul>
+            <li>Studio Subscriptions &amp; Campaigns</li>
+            <li>AI Analytics &amp; Engine Licensing</li>
+            <li>Accessible Game Tester Network</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li>support@echobloom.ai</li>
+            <li>Manama, Kingdom of Bahrain</li>
+            <li>+973 1700 0000</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 EchoBloom AI. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+  function syncHomeRoleNav() {
+  const guestNav = document.getElementById("guestNavLinks");
+  const testerNav = document.getElementById("testerNavLinks");
+  const adminNav = document.getElementById("adminNavLinks");
+  const studioNav = document.getElementById("memberNavLinks");
+  if (!guestNav || !testerNav || !adminNav || !studioNav) return;
+
+  let user = null;
+  try {
+    user = JSON.parse(localStorage.getItem("echobloom_user") || "null");
+  } catch {
+    user = null;
+  }
+
+  guestNav.style.display = "none";
+  testerNav.style.display = "none";
+  adminNav.style.display = "none";
+  studioNav.style.display = "none";
+
+  if (!user) {
+    guestNav.style.display = "flex";
+    return;
+  }
+
+  const role = String(user.role || "").toLowerCase();
+  if (role.includes("admin")) {
+    adminNav.style.display = "flex";
+  } else if (role.includes("tester")) {
+    testerNav.style.display = "flex";
+  } else {
+    studioNav.style.display = "flex";
+  }
+}
+
+    document.addEventListener("DOMContentLoaded", () => {
+      syncHomeRoleNav();
+      setTimeout(syncHomeRoleNav, 0);
+    });
+    window.addEventListener("storage", syncHomeRoleNav);
+  </script>
+  <script>
+    function svgScene(svgMarkup) {
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">${svgMarkup}</svg>`
+      );
+    }
+
+    
+    const HERO_HEADSET_SCENE = svgScene(`
+      <defs>
+        <linearGradient id="heroBg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#0a1633"/>
+          <stop offset="100%" stop-color="#172b59"/>
+        </linearGradient>
+      </defs>
+      <rect width="800" height="450" fill="url(#heroBg)"/>
+      <circle cx="400" cy="225" r="145" fill="none" stroke="#ff7433" stroke-width="2" opacity="0.25"/>
+      <circle cx="400" cy="225" r="105" fill="none" stroke="#38bdf8" stroke-width="2" opacity="0.35"/>
+      <path d="M275 245 C275 135, 525 135, 525 245" fill="none" stroke="#e2e8f0" stroke-width="18" stroke-linecap="round"/>
+      <rect x="245" y="215" width="46" height="92" rx="20" fill="#1e293b" stroke="#ff7433" stroke-width="3"/>
+      <rect x="509" y="215" width="46" height="92" rx="20" fill="#1e293b" stroke="#ff7433" stroke-width="3"/>
+      <line x1="291" y1="285" x2="365" y2="335" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="368" cy="337" r="6" fill="#38bdf8"/>
+      <rect x="28" y="26" width="290" height="36" rx="8" fill="rgba(10,15,35,0.75)"/>
+      <text x="42" y="49" fill="#f8fafc" font-size="14" font-family="sans-serif" font-weight="bold">SPATIAL AUDIO • 360° CUE ENGINE</text>
+    `);
+
+    const ECHO_QUEST_SCENE_1 = svgScene(`
+      <defs>
+        <linearGradient id="eqSky1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0b132b"/>
+          <stop offset="65%" stop-color="#1c2541"/>
+          <stop offset="100%" stop-color="#3a506b"/>
+        </linearGradient>
+      </defs>
+      <rect width="800" height="450" fill="url(#eqSky1)"/>
+      <circle cx="630" cy="95" r="44" fill="#fde68a" opacity="0.9"/>
+      <polygon points="0,250 180,145 360,260 0,310" fill="#131c36"/>
+      <polygon points="340,260 560,130 800,245 800,310 340,310" fill="#10182e"/>
+      <polygon points="0,300 800,300 800,450 0,450" fill="#1e293b"/>
+      <polygon points="310,450 490,450 435,300 365,300" fill="#334155"/>
+      <line x1="400" y1="440" x2="400" y2="308" stroke="#f59e0b" stroke-width="5" stroke-dasharray="14 10"/>
+      <rect x="115" y="195" width="95" height="105" fill="#0f172a" stroke="#475569" stroke-width="3"/>
+      <polygon points="105,195 162,155 220,195" fill="#1e293b"/>
+      <rect x="148" y="242" width="28" height="58" fill="#fbbf24" opacity="0.85"/>
+      <circle cx="400" cy="368" r="22" fill="#38bdf8" opacity="0.25"/>
+      <circle cx="400" cy="368" r="9" fill="#38bdf8"/>
+      <rect x="24" y="22" width="250" height="36" rx="8" fill="rgba(15,23,42,0.82)" stroke="rgba(255,255,255,0.18)"/>
+      <text x="38" y="45" fill="#f8fafc" font-size="15" font-family="sans-serif" font-weight="bold">ECHO QUEST • AUDIO WAYPOINT HUD</text>
+    `);
+
+    const ECHO_QUEST_SCENE_2 = svgScene(`
+      <rect width="800" height="450" fill="#090d1a"/>
+      <rect x="0" y="310" width="800" height="140" fill="#141c2f"/>
+      <polygon points="220,310 580,310 670,450 130,450" fill="#1e293b"/>
+      <rect x="285" y="130" width="230" height="180" rx="6" fill="#111827" stroke="#64748b" stroke-width="4"/>
+      <rect x="355" y="185" width="90" height="125" fill="#1f2937" stroke="#f97316" stroke-width="3"/>
+      <circle cx="430" cy="252" r="6" fill="#fb923c"/>
+      <circle cx="230" cy="255" r="46" fill="none" stroke="#ff7433" stroke-width="3" opacity="0.7"/>
+      <circle cx="230" cy="255" r="24" fill="none" stroke="#ff7433" stroke-width="2" opacity="0.9"/>
+      <circle cx="230" cy="255" r="7" fill="#ff7433"/>
+      <text x="24" y="45" fill="#ff9d66" font-size="15" font-family="sans-serif" font-weight="bold">ECHO QUEST • SANCTUARY DOOR CUE</text>
+    `);
+
+    const GALAXY_SCENE_1 = svgScene(`
+      <defs>
+        <linearGradient id="gxSpace" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#050816"/>
+          <stop offset="55%" stop-color="#161b40"/>
+          <stop offset="100%" stop-color="#2d1b4e"/>
+        </linearGradient>
+      </defs>
+      <rect width="800" height="450" fill="url(#gxSpace)"/>
+      <circle cx="90" cy="80" r="2.5" fill="#ffffff"/>
+      <circle cx="210" cy="55" r="2" fill="#93c5fd"/>
+      <circle cx="340" cy="110" r="3" fill="#ffffff"/>
+      <circle cx="710" cy="70" r="2.5" fill="#fdba74"/>
+      <circle cx="670" cy="190" r="2" fill="#ffffff"/>
+      <circle cx="140" cy="210" r="2" fill="#c4b5fd"/>
+      <circle cx="585" cy="145" r="68" fill="#4f46e5" opacity="0.85"/>
+      <ellipse cx="585" cy="145" rx="115" ry="22" fill="none" stroke="#f97316" stroke-width="4" transform="rotate(-18 585 145)"/>
+      <polygon points="365,280 435,235 415,315" fill="#e2e8f0"/>
+      <polygon points="350,260 390,262 365,280" fill="#38bdf8"/>
+      <polygon points="350,300 390,298 365,280" fill="#38bdf8"/>
+      <circle cx="356" cy="280" r="9" fill="#f97316"/>
+      <rect x="24" y="22" width="275" height="36" rx="8" fill="rgba(10,15,35,0.85)" stroke="rgba(147,197,253,0.3)"/>
+      <text x="38" y="45" fill="#e0e7ff" font-size="15" font-family="sans-serif" font-weight="bold">GALAXY EXPLORER • ORBITAL BEACON</text>
+    `);
+
+    const GALAXY_SCENE_2 = svgScene(`
+      <rect width="800" height="450" fill="#060918"/>
+      <polygon points="0,335 800,335 800,450 0,450" fill="#111827"/>
+      <rect x="60" y="345" width="680" height="90" rx="14" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+      <circle cx="210" cy="390" r="24" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
+      <circle cx="590" cy="390" r="24" fill="#0f172a" stroke="#f97316" stroke-width="3"/>
+      <rect x="275" y="362" width="250" height="56" rx="8" fill="#090d1a" stroke="#38bdf8" stroke-width="2"/>
+      <line x1="300" y1="390" x2="355" y2="390" stroke="#38bdf8" stroke-width="3"/>
+      <line x1="375" y1="390" x2="430" y2="390" stroke="#fb923c" stroke-width="3"/>
+      <line x1="450" y1="390" x2="500" y2="390" stroke="#34d399" stroke-width="3"/>
+      <text x="24" y="45" fill="#7dd3fc" font-size="15" font-family="sans-serif" font-weight="bold">GALAXY EXPLORER • COCKPIT VOICE CO-PILOT</text>
+    `);
+
+    const GUEST_GAMES = [
+      {
+        id: 1,
+        title: "Echo Bloom",
+        category: "Survival",
+        duration: "45 Mins",
+        badge: "Playtest Open",
+        cover: "assets/gameplay1.jpg",
+        desc: "Test voice navigation, tactile walkway contrast, and close-range monster proximity alerts.",
+        slides: [
+          { src: "assets/gameplay1.jpg", caption: "Zone Phase — Proximity alert & tactical decision test" },
+          { src: "assets/mainmenu.jpg", caption: "Main Menu — Vision mode, voice volume & audio controls" },
+          { src: "assets/gameplay2.jpg", caption: "Encounter & Navigation — Directional cue & action test" },
+          { src: "assets/gameplay3.jpg", caption: "Guided Pathing — Tactile walkway & zone timer test" }
+        ]
+      },
+      {
+        id: 2,
+        title: "Echo Quest",
+        category: "Adventure",
+        duration: "40 Mins",
+        badge: "Retest Build",
+        cover: ECHO_QUEST_SCENE_1,
+        desc: "Evaluate binaural audio waypoints and screen-reader-friendly menus in low-light rooms.",
+        slides: [
+          { src: ECHO_QUEST_SCENE_1, caption: "Trail Waypoints — Directional path & lantern beacon cue" },
+          { src: ECHO_QUEST_SCENE_2, caption: "Sanctuary Gate — Spatial audio lock & chime feedback" }
+        ]
+      },
+      {
+        id: 3,
+        title: "Galaxy Explorer",
+        category: "RPG",
+        duration: "90 Mins",
+        badge: "Playtest Open",
+        cover: GALAXY_SCENE_1,
+        desc: "Test adaptive voice co-pilot prompts and spatial landmarks during navigation.",
+        slides: [
+          { src: GALAXY_SCENE_1, caption: "Orbital Sector — Ringed planet beacon & distance cue" },
+          { src: GALAXY_SCENE_2, caption: "Bridge Console — Voice co-pilot telemetry & alert pacing" }
+        ]
+      }
+    ];
+
+    const FEEDBACK_PAGES = [
+      [
+        {
+          game: "Echo Bloom",
+          tag: "Verified Session",
+          quote: "“The tactile walkway and voice guidance helped me track the shrinking zone—adding a distinct pitch shift when threats get close made dodging much clearer.”",
+          initials: "AR",
+          author: "AudioRanger_99",
+          role: "Fully Blind Game Tester • Session #104"
+        },
+        {
+          game: "Echo Quest",
+          tag: "Retest Approved",
+          quote: "“Clear audio cues on start menus let me jump straight into testing without assistance. Directional footsteps improved after the spatial cue update.”",
+          initials: "LS",
+          author: "LowVis_Samira",
+          role: "Low-Vision Game Tester • Retest Verified"
+        },
+        {
+          game: "Galaxy Explorer",
+          tag: "Top Contributor",
+          quote: "“Adaptive voice prompts stayed concise during action while keeping orientation clear. Session logging and feedback tracking felt effortless.”",
+          initials: "SB",
+          author: "SonarBlade",
+          role: "Fully Blind Game Tester • 12 Sessions"
+        }
+      ],
+      [
+        {
+          game: "Echo Bloom",
+          tag: "Retest Approved",
+          quote: "“After the AI flagged left-flank audio masking in dark rooms, the updated pulse cue made late-game cover navigation far more predictable.”",
+          initials: "NK",
+          author: "Noor_AudioPlay",
+          role: "Low-Vision Game Tester • Retest Build"
+        },
+        {
+          game: "Echo Quest",
+          tag: "Verified Session",
+          quote: "“Distinguishing puzzle chimes from ambient room echoes stopped me from backtracking at locked doors. Very helpful for audio-first play.”",
+          initials: "TM",
+          author: "TariqEcho",
+          role: "Fully Blind Game Tester • Session #89"
+        },
+        {
+          game: "Galaxy Explorer",
+          tag: "Verified Session",
+          quote: "“High-contrast HUD labels paired with concise beacon pings let me adjust guidance frequency mid-flight without pausing the action.”",
+          initials: "DA",
+          author: "Dana_SightLine",
+          role: "Low-Vision Game Tester • Session #118"
+        }
+      ]
+    ];
+
+    let currentGuestSlides = [];
+    let currentGuestSlideIdx = 0;
+    let currentFeedbackPageIdx = 0;
+
+    function initHeroVisual() {
+      const heroImg = document.getElementById("heroSpatialAudioImg");
+      if (heroImg && !heroImg.src) {
+        heroImg.src = HERO_HEADSET_SCENE;
+      }
+    }
+
+    function renderGuestGames() {
+      const grid = document.getElementById("guestGamesGrid");
+      grid.innerHTML = GUEST_GAMES.map(game => `
+        <div class="game-tile" onclick="openGuestGameModal(${game.id})">
+          <div class="game-art">
+            <img src="${game.cover}" alt="${game.title} gameplay screenshot">
+            <span class="game-bhd">${game.badge}</span>
+          </div>
+          <div class="game-content">
+            <div class="game-meta-top"><span>${game.category}</span><span>${game.duration}</span></div>
+            <h3 class="game-title">${game.title}</h3>
+            <p class="game-copy">${game.desc}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderFeedbackSlide() {
+      const grid = document.getElementById("feedbackSlidesGrid");
+      const dots = document.getElementById("feedbackSlideDots");
+      const label = document.getElementById("feedbackPageLabel");
+      const items = FEEDBACK_PAGES[currentFeedbackPageIdx] || [];
+
+      grid.innerHTML = items.map(item => `
+        <div class="pro-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="pill pill-good">${item.game}</span>
+            <span class="pill">${item.tag}</span>
+          </div>
+          <p class="feedback-quote">${item.quote}</p>
+          <div class="tester-meta">
+            <div class="tester-avatar-dot">${item.initials}</div>
+            <div>
+              <strong>${item.author}</strong>
+              <div class="text-muted" style="font-size:0.78rem;">${item.role}</div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      label.textContent = `Page ${currentFeedbackPageIdx + 1} / ${FEEDBACK_PAGES.length}`;
+      dots.innerHTML = FEEDBACK_PAGES.map((_, idx) => `
+        <button
+          type="button"
+          class="feedback-dot ${idx === currentFeedbackPageIdx ? "active" : ""}"
+          onclick="goToFeedbackSlide(${idx})"
+          aria-label="Feedback page ${idx + 1}"
+        ></button>
+      `).join("");
+    }
+
+    function changeFeedbackSlide(step) {
+      currentFeedbackPageIdx = (currentFeedbackPageIdx + step + FEEDBACK_PAGES.length) % FEEDBACK_PAGES.length;
+      renderFeedbackSlide();
+    }
+
+    function goToFeedbackSlide(idx) {
+      currentFeedbackPageIdx = idx;
+      renderFeedbackSlide();
+    }
+
+    function renderGuestSlide() {
+      if (!currentGuestSlides.length) return;
+      const slide = currentGuestSlides[currentGuestSlideIdx];
+      const imgEl = document.getElementById("guestSlideImage");
+      imgEl.src = slide.src;
+      imgEl.alt = slide.caption;
+      document.getElementById("guestSlideCaption").textContent =
+        `${currentGuestSlideIdx + 1} / ${currentGuestSlides.length} — ${slide.caption}`;
+
+      document.getElementById("guestSlideDots").innerHTML = currentGuestSlides.map((_, idx) => `
+        <button type="button" class="slide-dot ${idx === currentGuestSlideIdx ? "active" : ""}" onclick="goToGuestSlide(${idx})" aria-label="Slide ${idx + 1}"></button>
+      `).join("");
+    }
+
+    function changeGuestSlide(step) {
+      if (!currentGuestSlides.length) return;
+      currentGuestSlideIdx = (currentGuestSlideIdx + step + currentGuestSlides.length) % currentGuestSlides.length;
+      renderGuestSlide();
+    }
+
+    function goToGuestSlide(idx) {
+      currentGuestSlideIdx = idx;
+      renderGuestSlide();
+    }
+
+    function openGuestGameModal(gameId) {
+      const game = GUEST_GAMES.find(g => g.id === gameId);
+      if (!game) return;
+
+      currentGuestSlides = game.slides || [];
+      currentGuestSlideIdx = 0;
+
+      document.getElementById("guestModalTitle").textContent = game.title;
+      document.getElementById("guestModalMeta").textContent = `${game.category} • ${game.duration}`;
+      document.getElementById("guestModalReward").textContent = game.badge;
+      document.getElementById("guestModalDesc").textContent = game.desc;
+
+      renderGuestSlide();
+      document.getElementById("guestGameModal").classList.add("open");
+    }
+
+    function closeGuestGameModal() {
+      document.getElementById("guestGameModal").classList.remove("open");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initHeroVisual();
+      renderGuestGames();
+      renderFeedbackSlide();
+    });
+  </script>
+</body>
+</html>

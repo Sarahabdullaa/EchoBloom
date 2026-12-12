@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Accessibility Report | EchoBloom AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topnav">
+    <div class="container topnav-inner">
+      <a href="index.html" class="brand">
+        <div class="flower-badge">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="6.2" r="3" opacity="0.9"/>
+            <circle cx="17.5" cy="10.2" r="3" opacity="0.9"/><circle cx="15.4" cy="16.8" r="3" opacity="0.9"/>
+            <circle cx="8.6" cy="16.8" r="3" opacity="0.9"/><circle cx="6.5" cy="10.2" r="3" opacity="0.9"/>
+          </svg>
+        </div>
+        <span class="brand-name">EchoBloom AI</span>
+      </a>
+
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="studio-dashboard.html">Studio Dashboard</a></li>
+        <li><a href="submit-game.html">Submit Game</a></li>
+        <li><a href="campaigns.html">Campaigns</a></li>
+        <li><a href="ai-report.html" class="active">AI Reports</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="notifications.html" class="notif-bell-link" aria-label="Notifications" title="Playtest Notifications & History">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span id="navNotifBadge" class="notif-count-badge" hidden>0</span>
+        </a>
+        <button type="button" class="theme-btn">🌙 Dark Mode</button>
+        <div class="profile-chip" onclick="openProfileModal()" title="Edit Profile">
+          <img class="js-user-avatar" src="" alt="User Avatar">
+          <span class="js-user-name">User</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container section-block" style="padding-top:36px;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;margin-bottom:18px;">
+      <div>
+        <h1 style="font-size:2rem;font-weight:800;">AI Accessibility Analysis</h1>
+        <p id="reportSubtitle" class="text-muted" style="margin-top:6px;font-size:0.94rem;">
+          Barrier patterns, audio telemetry insights, and adaptive recommendations.
+        </p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <label for="reportBuildSelect" class="text-muted" style="font-size:0.86rem;font-weight:700;">Build:</label>
+        <select id="reportBuildSelect" onchange="selectReportBuild(this.value)" style="padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:0.88rem;"></select>
+        <a href="studio-dashboard.html" class="btn btn-outline btn-sm">← Studio Dashboard</a>
+      </div>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:24px;">
+      <div class="stat-tile accent">
+        <div class="stat-label">Accessibility Score</div>
+        <div id="scoreStat" class="stat-num">91%</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-label">Issues Found</div>
+        <div id="issuesStat" class="stat-num">7</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-label">Navigation Rating</div>
+        <div id="navStat" class="stat-num">88%</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-label">Audio Rating</div>
+        <div id="audioStat" class="stat-num">95%</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <section class="surface-card">
+        <h2 style="font-size:1.25rem;font-weight:800;margin-bottom:12px;">AI Findings</h2>
+        <div id="findingsContainer"></div>
+      </section>
+
+      <section class="surface-card">
+        <h2 style="font-size:1.25rem;font-weight:800;margin-bottom:12px;">Recommended Improvements</h2>
+        <ul id="recommendationsList" style="margin:10px 0 0 18px;font-size:0.92rem;display:grid;gap:8px;color:var(--text-muted);"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>EchoBloom AI</h4>
+          <p style="font-size:0.88rem;">Studio accessibility testing, AI barrier detection, and BHD tester payouts.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="studio-dashboard.html">Studio Dashboard</a></li>
+            <li><a href="submit-game.html">Submit Game</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Studio Tools</h4>
+          <ul>
+            <li><a href="campaigns.html">Active Campaigns</a></li>
+            <li><a href="ai-report.html">AI Accessibility Reports</a></li>
+            <li>Adaptive Audio SDK</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li>support@echobloom.ai</li>
+            <li>Manama, Bahrain</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 EchoBloom AI. All rights reserved.</span>
+        <span>Currency: BHD</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    const PLAYTEST_REQUESTS_KEY = "echobloom_playtest_requests_v1";
+    const STUDIO_SUBMISSIONS_KEY = "echobloom_studio_submissions_v1";
+
+    const DEFAULT_REPORT = {
+      id: "DEFAULT-BUILD",
+      title: "Echo Bloom",
+      version: "v1.4-accessibility",
+      genre: "Horror / Spatial Audio",
+      score: 91,
+      issues: 7,
+      navigation: 88,
+      audio: 95,
+      findings: [
+        "Proximity alerts under 3 meters blended into ambient room resonance during tense encounters.",
+        "Walkway audio markers helped players stay on track, but doorway turn cues arrived slightly late.",
+        "Low-vision testers asked for clearer contrast on brief on-screen prompt callouts."
+      ],
+      recommendations: [
+        "Raise close-range threat pitch contrast below 3 meters",
+        "Trigger doorway directional cues 1.5 seconds earlier on approach",
+        "Duck ambient background layers during voice/waypoint prompts",
+        "Run a follow-up retest campaign after audio tuning"
+      ]
+    };
+
+    const PRESET_PROFILES = [
+      {
+        match: title => title.toLowerCase().includes("wildaria"),
+        score: 84,
+        issues: 9,
+        navigation: 81,
+        audio: 87,
+        findings: [
+          "Open-world exploration and pet/creature encounters created frequent sound overlap when multiple creatures moved nearby.",
+          "Testers navigating wide terrain zones needed clearer audio beacons to re-orient after combat or detours.",
+          "Quest and inventory menus had dense visual elements that slowed down low-vision and screen-reader scanning."
+        ],
+        recommendations: [
+          "Add distinct audio signatures for wild creatures vs. companion/pet cues",
+          "Introduce optional waypoint pings for open-world quest objectives",
+          "Group HUD and menu status callouts so screen readers aren't flooded",
+          "Test early exploration loops in a dedicated open-world retest campaign"
+        ]
+      },
+      {
+        match: title => title.toLowerCase().includes("echo bloom"),
+        score: 91,
+        issues: 6,
+        navigation: 89,
+        audio: 94,
+        findings: [
+          "Spatial audio cues performed strongly in corridors, with clear left/right stereo separation.",
+          "Close-range enemy proximity cues occasionally masked subtle footstep timing during fast movement.",
+          "Zone countdowns and walkway transitions worked smoothly once testers learned the audio rhythm."
+        ],
+        recommendations: [
+          "Sharpen close-range threat audio cues under 3 meters",
+          "Lower ambient drone volume during countdown and voice guidance cues",
+          "Add a confirmation tone when entering tactile/safe paths",
+          "Queue a retest build to verify reduced hesitation in high-tension zones"
+        ]
+      }
+    ];
+
+    let selectedReportId = null;
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function updateStudioHeaderBadge() {
+      let requests = [];
+      try {
+        requests = JSON.parse(localStorage.getItem(PLAYTEST_REQUESTS_KEY) || "[]");
+      } catch {
+        requests = [];
+      }
+      const pendingCount = requests.filter(r => r.status === "Pending").length;
+      const badge = document.getElementById("navNotifBadge");
+      if (badge) {
+        badge.textContent = String(pendingCount);
+        badge.hidden = pendingCount <= 0;
+      }
+    }
+
+    function buildReportData(item, index) {
+      const title = item.title || "Untitled Game";
+      const version = item.version || "Pre-build concept";
+      const genre = item.genre || "Action-Adventure";
+      const focusAreas = Array.isArray(item.focusAreas) ? item.focusAreas : [];
+
+      const matchedPreset = PRESET_PROFILES.find(p => p.match(title));
+      if (matchedPreset) {
+        return {
+          id: item.id || `BUILD-${index}`,
+          title,
+          version,
+          genre,
+          score: matchedPreset.score,
+          issues: matchedPreset.issues,
+          navigation: matchedPreset.navigation,
+          audio: matchedPreset.audio,
+          findings: matchedPreset.findings,
+          recommendations: matchedPreset.recommendations
+        };
+      }
+
+      // Dynamic variation for any other submitted game
+      const hash = Array.from(title + version + genre)
+        .reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+
+      const score = 80 + (hash % 15);
+      const issues = 4 + (hash % 7);
+      const navigation = Math.max(72, Math.min(96, score - 3 + (hash % 7)));
+      const audio = Math.max(75, Math.min(98, score + 2 - (hash % 5)));
+
+      const genreFinding = genre.includes("Horror")
+        ? "Tension audio layers sometimes competed with directional threat cues in tight rooms."
+        : genre.includes("Puzzle")
+          ? "Puzzle state changes lacked distinct non-visual audio confirmations when clues updated."
+          : genre.includes("RPG") || genre.includes("Narrative")
+            ? "Dialogue and objective updates needed clearer pacing so key instructions weren't missed."
+            : "Fast movement and action encounters caused occasional audio cue overlap.";
+
+      const findings = [
+        genreFinding,
+        focusAreas.length
+          ? `Primary focus on ${focusAreas[index % focusAreas.length]} highlighted opportunities for clearer player feedback.`
+          : "Testers reported smooth core controls with minor audio cue timing gaps.",
+        item.notes
+          ? `Notes check ("${item.notes.slice(0, 75)}${item.notes.length > 75 ? "..." : ""}") flagged specific areas to verify in playtesting.`
+          : "Additional blind and low-vision playtest sessions are recommended to validate edge cases."
+      ];
+
+      const recommendations = [
+        ...focusAreas.map(area => `Refine adaptive audio and accessibility support for ${area}`),
+        `Add clear audio/visual signifiers tailored to ${genre} gameplay`,
+        "Run a follow-up retest campaign to confirm barrier reduction"
+      ];
+
+      return {
+        id: item.id || `BUILD-${index}`,
+        title,
+        version,
+        genre,
+        score,
+        issues,
+        navigation,
+        audio,
+        findings,
+        recommendations
+      };
+    }
+
+    function getReports() {
+      let submissions = [];
+      try {
+        submissions = JSON.parse(localStorage.getItem(STUDIO_SUBMISSIONS_KEY) || "[]");
+        if (!Array.isArray(submissions)) submissions = [];
+      } catch {
+        submissions = [];
+      }
+
+      if (!submissions.length) {
+        return [DEFAULT_REPORT];
+      }
+
+      return submissions.map((item, idx) => buildReportData(item, idx));
+    }
+
+    function selectReportBuild(id) {
+      selectedReportId = id;
+      renderReport();
+    }
+
+    function renderReport() {
+      const reports = getReports();
+      if (!selectedReportId || !reports.some(r => String(r.id) === String(selectedReportId))) {
+        selectedReportId = reports[0].id;
+      }
+
+      const active = reports.find(r => String(r.id) === String(selectedReportId)) || reports[0];
+      const selectEl = document.getElementById("reportBuildSelect");
+      selectEl.innerHTML = reports.map(r => `
+        <option value="${escapeHtml(r.id)}" ${String(r.id) === String(active.id) ? "selected" : ""}>
+          ${escapeHtml(r.title)} (${escapeHtml(r.version)})
+        </option>
+      `).join("");
+
+      document.getElementById("reportSubtitle").textContent =
+        `Barrier patterns, audio telemetry insights, and adaptive recommendations for ${active.title} (${active.genre}).`;
+
+      document.getElementById("scoreStat").textContent = `${active.score}%`;
+      document.getElementById("issuesStat").textContent = String(active.issues);
+      document.getElementById("navStat").textContent = `${active.navigation}%`;
+      document.getElementById("audioStat").textContent = `${active.audio}%`;
+
+      document.getElementById("findingsContainer").innerHTML = active.findings
+        .map((text, i) => `
+          <p class="text-muted" style="font-size:0.92rem;${i > 0 ? "margin-top:10px;" : ""}">${escapeHtml(text)}</p>
+        `)
+        .join("");
+
+      document.getElementById("recommendationsList").innerHTML = active.recommendations
+        .map(rec => `<li>${escapeHtml(rec)}</li>`)
+        .join("");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      updateStudioHeaderBadge();
+      renderReport();
+    });
+    window.addEventListener("storage", () => {
+      updateStudioHeaderBadge();
+      renderReport();
+    });
+  </script>
+</body>
+</html>

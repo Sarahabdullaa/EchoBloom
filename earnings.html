@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Earnings | EchoBloom AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topnav">
+    <div class="container topnav-inner">
+      <a href="index.html" class="brand">
+        <div class="flower-badge">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="6.2" r="3" opacity="0.9"/>
+            <circle cx="17.5" cy="10.2" r="3" opacity="0.9"/><circle cx="15.4" cy="16.8" r="3" opacity="0.9"/>
+            <circle cx="8.6" cy="16.8" r="3" opacity="0.9"/><circle cx="6.5" cy="10.2" r="3" opacity="0.9"/>
+          </svg>
+        </div>
+        <span class="brand-name">EchoBloom AI</span>
+      </a>
+
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="tester-dashboard.html">Testable Games</a></li>
+        <li><a href="earnings.html" class="active">Earnings</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="tester-notifications.html" class="notif-bell-link" aria-label="Tester Notifications" title="Playtest Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span id="testerNotifBadge" class="notif-count-badge" hidden>0</span>
+        </a>
+        <button type="button" class="theme-btn">🌙 Dark Mode</button>
+        <div class="profile-chip" onclick="openProfileModal()" title="Edit Profile">
+          <img class="js-user-avatar" src="" alt="User Avatar">
+          <span class="js-user-name">Sarah</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container section-block" style="padding-top:36px;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;margin-bottom:24px;">
+      <div>
+        <h1 style="font-size:2rem;font-weight:800;">My Earnings</h1>
+        <p class="text-muted" style="margin-top:6px;font-size:0.94rem;">
+          Track completed playtest payouts and withdraw your available BHD balance.
+        </p>
+      </div>
+      <button id="withdrawBtn" type="button" class="btn btn-accent" onclick="withdrawMoney()">Withdraw 127 BHD</button>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:24px;">
+      <div class="stat-tile accent">
+        <div class="stat-label">Available Balance</div>
+        <div id="availableBalanceStat" class="stat-num">127 BHD</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-label">Pending Payment</div>
+        <div id="pendingPaymentStat" class="stat-num">45 BHD</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-label">Tests Completed</div>
+        <div id="testsCompletedStat" class="stat-num">12</div>
+      </div>
+    </div>
+
+    <div class="surface-card">
+      <h2 style="font-size:1.25rem;font-weight:800;margin-bottom:14px;">Payment History</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Game</th>
+              <th>Date</th>
+              <th>Reward</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Echo Quest</strong></td>
+              <td>05 Dec 2026</td>
+              <td><strong>20 BHD</strong></td>
+              <td><span class="pill pill-good">Paid</span></td>
+            </tr>
+            <tr>
+              <td><strong>Shadow Arena</strong></td>
+              <td>02 Dec 2026</td>
+              <td><strong>15 BHD</strong></td>
+              <td><span class="pill pill-good">Paid</span></td>
+            </tr>
+            <tr>
+              <td><strong>Galaxy Explorer</strong></td>
+              <td>27 Nov 2026</td>
+              <td><strong>35 BHD</strong></td>
+              <td><span class="pill pill-good">Paid</span></td>
+            </tr>
+            <tr>
+              <td><strong>Lost Echoes</strong></td>
+              <td>Pending</td>
+              <td><strong>45 BHD</strong></td>
+              <td><span class="pill pill-warn">Processing</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>EchoBloom AI</h4>
+          <p style="font-size:0.88rem;">Accessible playtesting network rewarding blind and low-vision gamers in BHD.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="tester-dashboard.html">Testable Games</a></li>
+            <li><a href="earnings.html">Earnings (BHD)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Tester Guide</h4>
+          <ul>
+            <li>Use stereo/binaural headphones</li>
+            <li>Submit structured session notes</li>
+            <li>Withdraw payouts in BHD</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li>support@echobloom.ai</li>
+            <li>Manama, Bahrain</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 EchoBloom AI. All rights reserved.</span>
+        <span>Payouts in BHD</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    const WITHDRAWN_KEY = "echobloom_earnings_withdrawn_v1";
+    const INITIAL_AVAILABLE_BHD = 127;
+
+    function renderEarningsState() {
+      const isWithdrawn = localStorage.getItem(WITHDRAWN_KEY) === "true";
+      const balanceEl = document.getElementById("availableBalanceStat");
+      const btnEl = document.getElementById("withdrawBtn");
+
+      if (isWithdrawn) {
+        balanceEl.textContent = "0 BHD";
+        btnEl.textContent = "Withdrawal Requested";
+        btnEl.disabled = true;
+      } else {
+        balanceEl.textContent = `${INITIAL_AVAILABLE_BHD} BHD`;
+        btnEl.textContent = `Withdraw ${INITIAL_AVAILABLE_BHD} BHD`;
+        btnEl.disabled = false;
+      }
+    }
+
+    function withdrawMoney() {
+      if (localStorage.getItem(WITHDRAWN_KEY) === "true") return;
+      localStorage.setItem(WITHDRAWN_KEY, "true");
+      renderEarningsState();
+      alert(`Withdrawal request for ${INITIAL_AVAILABLE_BHD} BHD submitted successfully!`);
+    }
+
+    document.addEventListener("DOMContentLoaded", renderEarningsState);
+    window.addEventListener("storage", renderEarningsState);
+  </script>
+</body>
+</html>

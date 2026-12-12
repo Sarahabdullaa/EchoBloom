@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | EchoBloom AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topnav">
+    <div class="container topnav-inner">
+      <a href="index.html" class="brand">
+        <div class="flower-badge">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="6.2" r="3" opacity="0.9"/>
+            <circle cx="17.5" cy="10.2" r="3" opacity="0.9"/><circle cx="15.4" cy="16.8" r="3" opacity="0.9"/>
+            <circle cx="8.6" cy="16.8" r="3" opacity="0.9"/><circle cx="6.5" cy="10.2" r="3" opacity="0.9"/>
+          </svg>
+        </div>
+        <span class="brand-name">EchoBloom AI</span>
+      </a>
+
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="register.html">Register</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-btn">🌙 Dark Mode</button>
+        <a href="index.html" class="btn btn-ghost-light btn-sm">← Back Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-stage">
+    <div class="auth-box">
+      <h2 class="text-center">Login</h2>
+      <p class="text-center text-muted" style="font-size:0.9rem;margin:6px 0 22px;">Sign in to access your EchoBloom AI portal</p>
+
+      <div class="input-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="you@example.com">
+      </div>
+
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter password">
+      </div>
+
+      <button class="btn btn-accent" style="width:100%;" onclick="loginUser()">Login</button>
+
+      <div class="demo-panel">
+        <strong>Demo Credentials (Click to autofill for testing)</strong>
+        <button type="button" class="demo-btn" onclick="fillDemo('studio@echobloom.com','123456')">
+          <span><strong>Studio:</strong> studio@echobloom.com</span><span>123456</span>
+        </button>
+        <button type="button" class="demo-btn" onclick="fillDemo('tester@echobloom.com','123456')">
+          <span><strong>Tester:</strong> tester@echobloom.com</span><span>123456</span>
+        </button>
+        <button type="button" class="demo-btn" onclick="fillDemo('admin@echobloom.com','123456')">
+          <span><strong>Admin:</strong> admin@echobloom.com</span><span>123456</span>
+        </button>
+      </div>
+
+      <p class="text-center text-muted" style="font-size:0.88rem;margin-top:18px;">
+        Need an account? <a href="register.html" style="color:var(--brand-accent);font-weight:700;">Register</a>
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>EchoBloom AI</h4>
+          <p style="font-size:0.88rem;">Gaming accessibility platform for studios and blind/low-vision players.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html">Register</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Accounts</h4>
+          <ul>
+            <li>Game Studio Portal</li>
+            <li>Playtester Network (BHD)</li>
+            <li>Platform Administration</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li>support@echobloom.ai</li>
+            <li>Manama, Bahrain</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 EchoBloom AI. All rights reserved.</span>
+        <span>Currency: BHD</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    function fillDemo(email, pass) {
+      document.getElementById('email').value = email;
+      document.getElementById('password').value = pass;
+    }
+
+    function loginUser() {
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      if (email === "studio@echobloom.com" && password === "123456") {
+        saveUser({ name: "Future Vision Studios", email, role: "Studio", avatar: DEFAULT_AVATAR });
+        window.location.href = "studio-dashboard.html";
+      } else if (email === "tester@echobloom.com" && password === "123456") {
+        saveUser({ name: "Tester User", email, role: "Tester", avatar: DEFAULT_AVATAR });
+        window.location.href = "tester-dashboard.html";
+      } else if (email === "admin@echobloom.com" && password === "123456") {
+        saveUser({ name: "Admin User", email, role: "Admin", avatar: DEFAULT_AVATAR });
+        window.location.href = "admin-dashboard.html";
+      } else {
+        alert("Invalid credentials. Use one of the Demo Credentials listed.");
+      }
+    }
+  </script>
+</body>
+</html>
